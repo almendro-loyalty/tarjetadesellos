@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Migas from '../../components/Migas.astro';
+import { OFICIOS, bySlug, type Oficio } from '../../data/oficios';
+import { breadcrumbLd } from '../../data/site';
+
+export function getStaticPaths() {
+  return OFICIOS.map((o) => ({ params: { oficio: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Oficio };
+const path = `/plantillas/${o.slug}/`;
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path: '/plantillas/' }, { name: o.titulo.charAt(0).toUpperCase() + o.titulo.slice(1), path }];
+const vecinos = o.vecinos.map(bySlug);
+const tituloSeo = `Tarjeta de sellos para ${o.titulo}: plantilla gratis`;
+---
+<Base
+  title={tituloSeo.length > 60 ? `Tarjeta de sellos para ${o.titulo}` : tituloSeo}
+  description={`Plantilla de tarjeta de sellos para ${o.titulo}: ${o.sellos} sellos y «${o.premio}». Por qué ese número, qué premio dar y cómo sellar. Edítala gratis.`}
+  path={path}
+  ld={[breadcrumbLd(crumbs)]}
+>
+  <Migas items={crumbs} />
+  <div class="prosa">
+    <h1>Tarjeta de sellos para {o.titulo}</h1>
+    {o.intro.map((p) => <p>{p}</p>)}
+  </div>
+
+  <div class="duo">
+    <figure><Card lado="f" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} /><figcaption>Frente</figcaption></figure>
+    <figure><Card lado="b" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} /><figcaption>Reverso: {o.sellos} sellos, uno por visita</figcaption></figure>
+  </div>
+  <p><a class="btn rosa" href={`/?oficio=${o.key}#generador`}>Abrir en el generador con este diseño</a></p>
+
+  <div class="prosa">
+    <div class="tabla"><table>
+      <caption class="nota" style="caption-side:bottom;text-align:left">Lo que trae esta plantilla. Todo se cambia en el generador.</caption>
+      <tbody>
+        <tr><th scope="row">Sellos</th><td>{o.sellos}</td></tr>
+        <tr><th scope="row">Premio de ejemplo</th><td>{o.premio}</td></tr>
+        <tr><th scope="row">Regla</th><td>Un sello por visita</td></tr>
+        <tr><th scope="row">Tamaño para imprimir</th><td>8.5 × 5.5 cm, 10 por hoja (A4 o carta)</td></tr>
+        <tr><th scope="row">Descarga</th><td>PNG de frente y reverso, o PDF para imprimir</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>¿Cuántos sellos poner en una tarjeta de {o.titulo}?</h2>
+    {o.porQueSellos.map((p) => <p>{p}</p>)}
+
+    <h2>Qué premio dar en {o.nombre}</h2>
+    <p>El mejor premio es algo que tu cliente ya compra y que a ti te cuesta menos de lo que vale en la carta. Algunas ideas que funcionan en {o.nombre}:</p>
+    <ul>{o.premios.map((p) => <li>{p}</li>)}</ul>
+    <p>Escribe el premio en el frente, con palabras simples. «{o.premio}» se entiende de un vistazo; «beneficio especial» no dice nada.</p>
+
+    <h2>Cómo usar la tarjeta en el día a día</h2>
+    <ul>{o.cuando.map((p) => <li>{p}</li>)}</ul>
+
+    <h2>Errores que vemos seguido</h2>
+    <ul>{o.errores.map((p) => <li>{p}</li>)}</ul>
+
+    <h2>Cómo hacer tu tarjeta con esta plantilla</h2>
+    <ol>
+      <li>Toca <a href={`/?oficio=${o.key}#generador`}>abrir en el generador</a>: carga este diseño con {o.sellos} sellos.</li>
+      <li>Cambia el nombre por el de tu negocio, ajusta el premio y elige tu color.</li>
+      <li>Si tienes logo, súbelo: se queda en tu navegador.</li>
+      <li>Descarga el PNG para mandarlo a la imprenta o el PDF para imprimir 10 por hoja en casa. Los detalles de papel están en la guía para <a href="/guias/imprimir-tu-tarjeta-de-sellos/">imprimir tu tarjeta de sellos</a>.</li>
+    </ol>
+    <p>Si prefieres que tus clientes no carguen otra tarjeta en la cartera, mira cómo llevar <a href="/guias/tarjeta-de-sellos-en-el-celular/">la tarjeta de sellos al celular</a>.</p>
+
+    <h2>Otras plantillas</h2>
+    <ul>
+      {vecinos.map((v) => <li><a href={`/plantillas/${v.slug}/`}>Tarjeta de sellos para {v.titulo}</a>: {v.sellos} sellos, {v.premio.toLowerCase()}.</li>)}
+      <li><a href="/plantillas/">Todas las plantillas por oficio</a></li>
+    </ul>
+  </div>
+</Base>

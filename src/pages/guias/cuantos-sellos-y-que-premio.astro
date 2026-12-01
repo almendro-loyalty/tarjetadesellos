@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Guias from '../../components/Guias.astro';
+import { breadcrumbLd } from '../../data/site';
+const path = '/guias/cuantos-sellos-y-que-premio/';
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Cuántos sellos y qué premio', path }];
+const faq = [
+  ['¿Cuántos sellos debe tener una tarjeta de sellos?', 'Entre 6 y 12. Usa 10 si tu cliente viene varias veces por semana (café, pan), 8 si viene cada semana (almuerzo, lavado) y 6 si viene una vez al mes (corte, uñas). La meta es que la complete en un plazo de entre dos semanas y unos tres meses.'],
+  ['¿Qué premio doy en mi tarjeta de sellos?', 'Algo que tu cliente ya compra, con un valor parecido al de una visita: un café, un corte, un lavado básico. Se entiende al instante y a ti te cuesta menos de lo que vale en la carta.'],
+  ['¿El primer sello va de regalo?', 'Puedes darlo al entregar la tarjeta. Una tarjeta que ya empezó se siente más cerca del premio que una vacía, y el cliente la guarda con más ganas.'],
+  ['¿Pongo fecha de vencimiento?', 'Solo si cambias precios seguido o el premio tiene costo alto. Si la pones, que sea larga (varios meses) y que se vea en el reverso.'],
+];
+const crumbsLd = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Cuántos sellos y qué premio', path }];
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base
+  title="¿Cuántos sellos poner en tu tarjeta y qué premio dar?"
+  description="Cuántos sellos poner en tu tarjeta de sellos y qué premio dar, con una tabla por ticket promedio y frecuencia de visita. Sin fórmulas raras."
+  path={path}
+  ld={[breadcrumbLd(crumbsLd), faqLd]}
+>
+  <Migas items={crumbs} />
+  <article class="prosa">
+    <h1>Cuántos sellos poner y qué premio dar</h1>
+    <p>Es la pregunta que todo dueño se hace antes de imprimir: ¿6 sellos o 12? ¿Un café gratis o un descuento? Si te quedas corto, regalas de más; si te pasas, nadie llena la tarjeta. Aquí tienes una forma simple de decidir, con números que puedes revisar con tu propia caja.</p>
+
+    <div class="caja amarilla">
+      <h2>La respuesta corta</h2>
+      <ul>
+        <li><b>Tu cliente viene varias veces por semana</b> (café, pan): 10 sellos.</li>
+        <li><b>Viene una vez por semana</b> (almuerzo, lavado de autos): 8 sellos.</li>
+        <li><b>Viene una o dos veces al mes</b> (corte, uñas): 6 sellos.</li>
+        <li><b>El premio</b>: algo que ya vendes y que vale lo mismo que una visita.</li>
+      </ul>
+    </div>
+
+    <h2>La regla que usamos: que se llene en 2 semanas a 3 meses</h2>
+    <p>Una tarjeta de sellos motiva mientras el premio se siente cerca. Si al cliente le falta medio año, la guarda en un cajón y se olvida. Si la llena en tres días, le estás regalando el producto a quien igual iba a venir.</p>
+    <p>Por eso partimos de una regla práctica: <b>que tu cliente habitual complete la tarjeta en un plazo de entre dos semanas y unos tres meses</b>. No es una ley; es un punto de partida que puedes ajustar después de ver cómo responde tu clientela.</p>
+    <p>Para aplicarla, solo necesitas saber cada cuánto vuelve tu cliente frecuente. No el promedio de todos, sino el de quien quieres que vuelva más. Pregúntale a quien atiende la caja; casi siempre lo sabe.</p>
+
+    <h3>Tabla 1. Sellos según cada cuánto vuelve tu cliente</h3>
+    <div class="tabla"><table>
+      <thead><tr><th>Tu cliente vuelve…</th><th>Sellos</th><th>La completa en</th><th>Oficios típicos</th></tr></thead>
+      <tbody>
+        <tr><td>Casi todos los días</td><td>10 o 12</td><td>2 a 3 semanas</td><td>Cafetería, panadería</td></tr>
+        <tr><td>2 o 3 veces por semana</td><td>10</td><td>3 a 5 semanas</td><td>Cafetería, comida del día</td></tr>
+        <tr><td>Una vez por semana</td><td>8</td><td>unos 2 meses</td><td>Lavado de autos, restaurante</td></tr>
+        <tr><td>Cada 2 semanas</td><td>6 u 8</td><td>3 a 4 meses</td><td>Uñas, barba, lavado</td></tr>
+        <tr><td>Una vez al mes</td><td>6</td><td>unos 6 meses</td><td>Barbería, salón</td></tr>
+      </tbody>
+    </table></div>
+    <p>La última fila se pasa de los tres meses. En oficios de visita mensual no conviene bajar de 6 sellos, porque el premio vale mucho; lo que haces es compensar con un premio claro y con recordarle al cliente cuánto le falta cada vez que viene.</p>
+
+    <h2>Cuánto le devuelves al cliente con el premio</h2>
+    <p>La segunda pregunta es cuánto te cuesta. Si el premio vale lo mismo que una visita, lo que le devuelves al cliente depende solo del número de sellos: con 10 sellos le devuelves una visita de cada 10 que pagó, o sea un 10 %. Con 6, una de cada 6: cerca de un 17 %.</p>
+    <p>Eso es lo que <i>vale</i> el premio en tu carta. Lo que te <i>cuesta</i> de verdad es menos: el costo de los insumos de ese café o el tiempo de ese corte. Por eso un premio de una visita casi siempre es más barato de lo que parece.</p>
+
+    <h3>Tabla 2. Sellos y premio por ticket promedio</h3>
+    <p>Esta tabla cruza el ticket promedio (lo que deja un cliente por visita) con el número de sellos. Los montos están en «tu moneda»: cambia el 3 por lo que cuesta un café en tu local y haz la misma cuenta.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Ticket promedio</th><th>Sellos</th><th>Gasta para llenarla</th><th>Premio (1 visita)</th><th>Le devuelves</th><th>Premio de ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Bajo · 3</td><td>12</td><td>36</td><td>3</td><td>8 %</td><td>Un café o un pan</td></tr>
+        <tr><td>Bajo · 3</td><td>10</td><td>30</td><td>3</td><td>10 %</td><td>Un café o un pan</td></tr>
+        <tr><td>Medio · 8</td><td>8</td><td>64</td><td>8</td><td>12.5 %</td><td>Un almuerzo, un lavado básico</td></tr>
+        <tr><td>Alto · 15</td><td>6</td><td>90</td><td>15</td><td>17 %</td><td>Un corte, una manicure</td></tr>
+        <tr><td>Alto · 15</td><td>8</td><td>120</td><td>15</td><td>12.5 %</td><td>Un corte, si vienen cada semana</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Cómo leerla.</b> «Le devuelves» es el valor del premio dividido entre lo que el cliente gastó para llenar la tarjeta. Si tu negocio tiene márgenes ajustados, quédate en la zona de 8 % a 12.5 %. Si el premio es sobre todo tiempo tuyo (un corte, una manicure), puedes llegar al 17 % porque el costo real es bastante menor.</p>
+    <p><b>Haz la cuenta con tu costo.</b> Multiplica el valor del premio por la parte del precio que es costo. Si en un café de 3 tu costo de insumos es la tercera parte, el premio te cuesta 1, aunque en la carta diga 3. Ese 1 es lo que pagas por diez visitas de un cliente frecuente.</p>
+
+    <h2>Qué premio dar: lo que funciona y lo que no</h2>
+    <h3>Funciona</h3>
+    <ul>
+      <li><b>Un producto que ya vendes</b>: un café, un corte, un lavado. El cliente lo conoce y sabe lo que vale.</li>
+      <li><b>El producto más pedido, no el más caro.</b> Si regalas el más caro, el premio se come la ganancia de toda la tarjeta.</li>
+      <li><b>Un premio que trae a alguien más</b>: «un corte para un acompañante» o «una entrada para compartir». La visita del premio llega con un cliente nuevo.</li>
+      <li><b>Un premio para probar algo nuevo</b>: un servicio que todavía no te compran, una línea nueva de productos.</li>
+    </ul>
+    <h3>No funciona</h3>
+    <ul>
+      <li><b>Descuentos con porcentaje</b> («15 % en tu próxima compra»). Hay que calcularlos y se sienten pequeños.</li>
+      <li><b>Premios vagos</b> («una sorpresa», «un beneficio»). Si el cliente no sabe qué gana, no junta sellos.</li>
+      <li><b>Premios que no tienes siempre</b>. Si el día del premio no hay, el cliente se va molesto con la tarjeta llena.</li>
+      <li><b>Productos de otra marca</b> que no controlas. El premio debe salir de tu mostrador.</li>
+    </ul>
+
+    <h2>Cinco reglas para escribir en el reverso</h2>
+    <p>La mitad de los problemas con las tarjetas de sellos son discusiones en la caja. Se evitan escribiendo las reglas antes de imprimir:</p>
+    <ol>
+      <li><b>Un sello por visita.</b> Si alguien paga cuatro productos de una vez, sigue siendo un sello. Así nadie llena la tarjeta en un día.</li>
+      <li><b>Compra mínima, si la necesitas.</b> En negocios de ticket muy bajo, «un sello por compra desde…» evita sellar una pieza suelta.</li>
+      <li><b>Qué es exactamente el premio.</b> «Un café del tamaño mediano», «un lavado exterior». Cuanto más concreto, menos discusión.</li>
+      <li><b>Si hay vencimiento.</b> Si lo pones, que sea largo y visible.</li>
+      <li><b>Que no se acumula con otras promociones</b>, si es tu caso.</li>
+    </ol>
+
+    <h2>Cómo saber si elegiste bien</h2>
+    <p>No hace falta sistema. Durante el primer mes, anota en una libreta dos cosas: cuántas tarjetas entregas y cuántos premios canjeas. Con eso ya ves si la tarjeta camina:</p>
+    <ul>
+      <li><b>Nadie canjea en dos meses</b> en un negocio diario: el número de sellos es alto o el premio no atrae. Baja a 8 sellos o mejora el premio.</li>
+      <li><b>Se canjea demasiado rápido</b>: sube dos sellos en el siguiente lote y respeta las tarjetas que ya están en la calle.</li>
+      <li><b>Los clientes preguntan cuánto les falta</b>: buena señal. La tarjeta está en su cabeza.</li>
+    </ul>
+    <p>Antes de imprimir cientos, prueba con un lote chico. En el generador puedes imprimir 10 tarjetas por hoja en casa y ajustar sin perder dinero.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+
+    <div class="caja">
+      <h2>Arma tu tarjeta con estos números</h2>
+      <p>El <a href="/#generador">generador</a> te deja elegir 6, 8, 10 o 12 sellos, escribir tu premio y descargarla al momento. Si quieres partir de un ejemplo, mira las <a href="/plantillas/">plantillas por oficio</a>, como la de <a href="/plantillas/cafeteria/">cafetería</a> o la de <a href="/plantillas/barberia/">barbería</a>.</p>
+      <a class="btn" href="/#generador">Abrir el generador</a>
+    </div>
+  </article>
+  <h2>Sigue con</h2>
+  <Guias excepto={path} />
+</Base>

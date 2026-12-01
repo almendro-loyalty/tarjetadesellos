@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Guias from '../../components/Guias.astro';
+import Almendro from '../../components/Almendro.astro';
+import { breadcrumbLd, SITE } from '../../data/site';
+const path = '/guias/tarjeta-de-sellos-en-el-celular/';
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Tarjeta de sellos en el celular', path }];
+const pasos = [
+  ['Define tus reglas', 'Cuántos sellos, qué premio y qué cuenta como visita. Son las mismas que en tu tarjeta de papel.'],
+  ['Crea la tarjeta digital', 'En un servicio de tarjetas de lealtad para Apple Wallet y Google Wallet, con tu logo, tu color y tu premio.'],
+  ['Pon el QR en el mostrador', 'Imprime el código QR que te da el servicio y déjalo junto a la caja, a la altura de la vista.'],
+  ['El cliente la guarda', 'Escanea el QR con la cámara y guarda la tarjeta en su Apple Wallet o Google Wallet.'],
+  ['Sella al cobrar', 'Desde tu celular o tu computadora, le sumas el sello al cliente en el momento de pagar.'],
+  ['Respeta las de papel', 'Durante la transición, pasa los sellos que el cliente ya tenía en su tarjeta de papel a la digital.'],
+];
+const howTo = {
+  '@type': 'HowTo',
+  name: 'Cómo pasar tu tarjeta de sellos de papel al celular',
+  step: pasos.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t, url: `${SITE}${path}#paso-${i + 1}` })),
+};
+const faq = [
+  ['¿Mi cliente tiene que descargar una app?', 'No, si la tarjeta es para Apple Wallet o Google Wallet. Esas carteras ya vienen en el celular; el cliente solo escanea un QR y la guarda.'],
+  ['¿Puedo tener tarjeta de papel y digital a la vez?', 'Sí, y conviene durante la transición. Deja que cada cliente elija y pasa los sellos de papel a la digital cuando lo pida.'],
+  ['¿Qué pasa si mi cliente cambia de celular?', 'Depende del servicio que uses. Pregunta antes de elegir cómo se recupera la tarjeta y si los sellos se conservan.'],
+];
+const faqLd = { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const crumbsLd = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Tarjeta de sellos en el celular', path }];
+---
+<Base
+  title="Tarjeta de sellos digital: pásala al celular de tu cliente"
+  description="Cómo pasar tu tarjeta de sellos de papel al celular: Apple Wallet y Google Wallet, un QR en el mostrador y sin que tu cliente descargue apps."
+  path={path}
+  ld={[breadcrumbLd(crumbsLd), howTo, faqLd]}
+  sticky="guia-celular"
+>
+  <Migas items={crumbs} />
+  <article class="prosa">
+    <h1>Tu tarjeta de sellos en el celular</h1>
+    <p>La tarjeta de lealtad de papel funciona, pero tiene un límite: vive en la cartera del cliente. Se dobla, se pierde, se queda en el otro pantalón. Y tú no tienes forma de recordarle que le faltan dos sellos para el premio. Esta guía explica cómo pasar tu tarjeta de sellos al celular, qué opciones hay y en qué fijarte para elegir.</p>
+
+    <div class="caja amarilla">
+      <h2>En corto</h2>
+      <ul>
+        <li>La forma más simple es una tarjeta para <b>Apple Wallet y Google Wallet</b>: la cartera que ya viene en el celular.</li>
+        <li>Tu cliente <b>escanea un QR</b> en tu mostrador y la guarda. No descarga ninguna app.</li>
+        <li>Tú <b>sellas al cobrar</b>, igual que con el papel, y puedes mandarle una notificación cuando quieres que vuelva.</li>
+      </ul>
+    </div>
+
+    <h2>Por qué pasar la tarjeta al celular</h2>
+    <p>La tarjeta de papel tiene ventajas reales: es barata, todos la entienden y no depende de nada. Si te funciona, sigue con ella; aquí te explicamos cómo <a href="/guias/imprimir-tu-tarjeta-de-sellos/">imprimirla bien</a>. Pero hay tres cosas que el papel no resuelve:</p>
+    <ul>
+      <li><b>Se pierde.</b> Cuando el cliente pierde la tarjeta con siete sellos, pierde las ganas de empezar de cero. Y tú pierdes ese cliente frecuente.</li>
+      <li><b>No puedes hablarle.</b> Con el papel no sabes quién es tu cliente ni tienes cómo invitarlo a volver.</li>
+      <li><b>Se copia.</b> Un sello de goma se puede imitar; un sello digital lo das solo tú.</li>
+    </ul>
+    <p>El celular, en cambio, siempre va con el cliente. Si la tarjeta está ahí, está cada vez que pasa frente a tu local.</p>
+
+    <h2>Las 3 formas de llevar una tarjeta de sellos al celular</h2>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Foto de la tarjeta</th><th>App propia del negocio</th><th>Tarjeta en Apple Wallet y Google Wallet</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Qué hace el cliente</th><td>Toma una foto</td><td>Descarga una app y crea una cuenta</td><td>Escanea un QR y la guarda</td></tr>
+        <tr><th scope="row">Cómo sellas</th><td>No se puede sellar una foto</td><td>Desde la app</td><td>Desde tu celular o computadora</td></tr>
+        <tr><th scope="row">Puedes invitarlo a volver</th><td>No</td><td>Sí, si no borra la app</td><td>Sí, con una notificación</td></tr>
+        <tr><th scope="row">Esfuerzo para el cliente</th><td>Bajo, pero no sirve</td><td>Alto</td><td>Bajo</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>La foto</b> no es una tarjeta digital: no se puede sellar. <b>La app propia</b> funciona para cadenas grandes, pero pedirle a un cliente que descargue una app por un café es mucho pedir. <b>La tarjeta en la cartera del celular</b> es el punto medio: tan simple para el cliente como el papel y con las ventajas de lo digital.</p>
+
+    <h2>Qué es una tarjeta de Apple Wallet o Google Wallet</h2>
+    <p>Apple Wallet es la cartera que trae el iPhone; Google Wallet es la de Android. Ahí la gente guarda pases de abordar, boletos de eventos y tarjetas de lealtad. Una tarjeta de sellos para la cartera es eso: un pase con tu logo, tus colores y los sellos que lleva el cliente.</p>
+    <p>Para el cliente no hay nada nuevo que aprender. Escanea el código, toca «Agregar» y la tarjeta queda junto a las demás. Cuando le sumas un sello, la tarjeta se actualiza sola.</p>
+
+    <h2 id="pasos">Cómo pasar tu tarjeta de papel al celular, paso a paso</h2>
+    <ol>
+      {pasos.map(([n, t], i) => <li id={`paso-${i + 1}`}><b>{n}.</b> {t}</li>)}
+    </ol>
+    <p>Las reglas que ya definiste para el papel sirven igual. Si todavía no las tienes, la guía de <a href="/guias/cuantos-sellos-y-que-premio/">cuántos sellos y qué premio</a> te ayuda a decidir.</p>
+
+    <h3>Cómo hacer la transición sin molestar a nadie</h3>
+    <ul>
+      <li><b>No anules las tarjetas de papel.</b> Respeta todas las que ya están en la calle hasta que se llenen.</li>
+      <li><b>Ofrece pasar los sellos.</b> «¿Llevas cuatro? Te los paso a la del celular.» El cliente no pierde nada y la cambia con gusto.</li>
+      <li><b>Pon el QR donde se espera</b>: junto a la caja o en la mesa, con una frase corta: «Tu tarjeta de sellos, ahora en el celular».</li>
+      <li><b>Explícalo una vez en voz alta</b> a cada cliente frecuente. Casi nadie escanea un QR que nadie le recomendó.</li>
+    </ul>
+
+    <h2>Qué cambia en tu día a día</h2>
+    <p>Pasar la tarjeta al celular cambia poco en la caja y mucho después. En la caja, el gesto es el mismo: el cliente paga y tú le das su sello. La diferencia es que en vez de buscar el sello de goma y la tinta, lo haces desde tu celular o tu computadora.</p>
+    <p>Después de la caja es donde se nota. Con la tarjeta de papel, el cliente que dejó de venir simplemente desaparece. Con la tarjeta en el celular, sigues apareciendo en su cartera digital y puedes invitarlo a volver con una notificación: una promoción de la semana, un producto nuevo, el recordatorio de que le falta un sello para el premio.</p>
+    <p>Úsalo con cuidado. Una notificación de vez en cuando con algo útil hace que el cliente vuelva; muchas seguidas hacen que borre la tarjeta. Una buena regla: manda solo lo que tú mismo querrías recibir de un negocio al que vas seguido.</p>
+    <p>Y una cosa que no cambia: el premio. Si en papel dabas un café a los 10 sellos, en el celular también. Tus clientes ya conocen la regla y no hay razón para cambiarla al mismo tiempo que cambias de formato. Si quieres ajustar los números, hazlo después, con la guía de <a href="/guias/cuantos-sellos-y-que-premio/">cuántos sellos y qué premio</a> a la mano.</p>
+
+    <h2>Qué revisar antes de elegir un servicio</h2>
+    <p>Hay varios servicios para crear tarjetas de lealtad digitales. Antes de elegir, revisa estas preguntas:</p>
+    <ul>
+      <li>¿Funciona en <b>Apple Wallet y Google Wallet</b>, sin que el cliente descargue una app?</li>
+      <li>¿Puedes poner <b>tu logo, tu color y tu premio</b>?</li>
+      <li>¿Cómo <b>sellas</b>? ¿Desde tu celular, en un toque, sin frenar la fila?</li>
+      <li>¿Puedes <b>mandar una notificación</b> a tus clientes para invitarlos a volver?</li>
+      <li>¿Hay <b>prueba gratis</b> para usarla con clientes reales antes de pagar?</li>
+      <li>¿El <b>precio</b> es claro y mensual, sin contratos largos?</li>
+      <li>¿Qué <b>no</b> hace? Un buen servicio te lo dice sin rodeos.</li>
+    </ul>
+  </article>
+
+  <Almendro campaign="guia-celular" ampliada />
+
+  <section class="prosa" aria-labelledby="faq-h">
+    <h2 id="faq-h">Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p>¿Prefieres seguir con papel por ahora? Arma tu tarjeta en el <a href="/#generador">generador</a> o parte de una <a href="/plantillas/">plantilla por oficio</a>.</p>
+  </section>
+  <h2>Sigue con</h2>
+  <Guias excepto={path} />
+</Base>

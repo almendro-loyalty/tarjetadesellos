@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Migas from '../../components/Migas.astro';
+import Guias from '../../components/Guias.astro';
+import { OFICIOS } from '../../data/oficios';
+import { breadcrumbLd } from '../../data/site';
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path: '/plantillas/' }];
+---
+<Base
+  title="Plantilla de tarjeta de sellos: 6 diseños por oficio"
+  description="Plantillas de tarjeta de sellos para cafetería, barbería, uñas, panadería, lavado de autos y restaurante, con los sellos y el premio que le van a cada uno."
+  path="/plantillas/"
+  ld={[breadcrumbLd(crumbs)]}
+>
+  <Migas items={crumbs} />
+  <h1>Plantillas de tarjeta de sellos por oficio</h1>
+  <div class="prosa">
+    <p>Elige la plantilla de tu oficio, ábrela en el generador y cambia el nombre, el color y el premio. Cada una ya trae el número de sellos que recomendamos para ese negocio y te explica por qué.</p>
+  </div>
+  <ul class="grid-ofi">
+    {OFICIOS.map((o) => (
+      <li><a href={`/plantillas/${o.slug}/`}>
+        <Card lado="f" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} label={`Plantilla de tarjeta de sellos para ${o.titulo}`} />
+        <b>Para {o.titulo}</b>
+        <span>{o.sellos} sellos · {o.premio}</span>
+      </a></li>
+    ))}
+  </ul>
+  <section class="prosa" aria-labelledby="tabla-h">
+    <h2 id="tabla-h">Resumen: sellos y premio por oficio</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Oficio</th><th>Sellos</th><th>Premio de ejemplo</th></tr></thead>
+      <tbody>
+        {OFICIOS.map((o) => <tr><td><a href={`/plantillas/${o.slug}/`}>{o.titulo.charAt(0).toUpperCase() + o.titulo.slice(1)}</a></td><td>{o.sellos}</td><td>{o.premio}</td></tr>)}
+      </tbody>
+    </table></div>
+    <p>¿Tu oficio no está? Usa la plantilla más parecida por frecuencia de visita: si tu cliente viene cada semana, parte de la de lavado de autos; si viene a diario, de la de cafetería. La guía de <a href="/guias/cuantos-sellos-y-que-premio/">cuántos sellos y qué premio</a> te ayuda a ajustar.</p>
+    <p><a class="btn" href="/#generador">Abrir el generador</a></p>
+  </section>
+  <h2>Guías</h2>
+  <Guias />
+</Base>

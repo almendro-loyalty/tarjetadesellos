@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Guias from '../../components/Guias.astro';
+import { breadcrumbLd } from '../../data/site';
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }];
+---
+<Base
+  title="Guías para tu tarjeta de sellos: sellos, premio, imprimir"
+  description="Guías prácticas para tu tarjeta de sellos: cuántos sellos poner y qué premio dar, cómo imprimirla y cómo pasarla al celular de tus clientes."
+  path="/guias/"
+  ld={[breadcrumbLd(crumbs)]}
+>
+  <Migas items={crumbs} />
+  <div class="prosa">
+    <h1>Guías de tarjeta de sellos</h1>
+    <p>Tres guías cortas para que tu tarjeta de sellos funcione desde el primer día. Léelas en este orden: primero decide los números, después imprime y, si quieres dar el siguiente paso, pásala al celular.</p>
+  </div>
+  <Guias />
+  <div class="prosa">
+    <h2>Antes de leer</h2>
+    <p>Si todavía no tienes tu tarjeta, ármala en el <a href="/#generador">generador</a> o parte de una <a href="/plantillas/">plantilla por oficio</a>. Cada plantilla ya trae el número de sellos y el premio recomendados para ese negocio.</p>
+  </div>
+</Base>

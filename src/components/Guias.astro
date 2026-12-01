@@ -1,0 +1,12 @@
+---
+interface Props { excepto?: string }
+const { excepto } = Astro.props;
+const G = [
+  { href: '/guias/cuantos-sellos-y-que-premio/', t: '¿Cuántos sellos y qué premio?', d: 'Una tabla por ticket promedio para elegir sin adivinar.' },
+  { href: '/guias/imprimir-tu-tarjeta-de-sellos/', t: 'Imprimir tu tarjeta de sellos', d: 'Papel, tamaño, sellos de goma, tintas y cuántas imprimir.' },
+  { href: '/guias/tarjeta-de-sellos-en-el-celular/', t: 'Tu tarjeta de sellos en el celular', d: 'Cómo pasar la tarjeta de papel a Apple Wallet y Google Wallet.' },
+].filter((g) => g.href !== excepto);
+---
+<ul class="guias">
+  {G.map((g) => <li><a href={g.href}>{g.t}</a><p>{g.d}</p></li>)}
+</ul>

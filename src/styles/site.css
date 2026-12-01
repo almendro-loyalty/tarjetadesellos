@@ -1,0 +1,116 @@
+@font-face{font-family:'Bowlby One';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/bowlby-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/work-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/work-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/work-sans-latin-700-normal.woff2) format('woff2')}
+
+:root{--papel:#f6f1e7;--rosa:#ff48b0;--azul:#0b4f8a;--amarillo:#ffe800;--tinta:#1c1c1c;--borde:2px solid var(--tinta);--sombra:5px 5px 0 var(--tinta)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 'Work Sans',system-ui,sans-serif}
+img{max-width:100%;height:auto}
+a{color:var(--azul);text-underline-offset:3px}
+a:hover{color:var(--rosa)}
+h1,h2,h3{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;color:var(--azul);line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(25px,3.6vw,34px);margin-top:1.6em}
+h3{font-size:21px;margin-top:1.4em}
+p,ul,ol{margin:0 0 1em}
+li{margin-bottom:.4em}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,4vw,40px);flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.brand{display:flex;min-height:44px;align-items:center}
+.brand img{display:block;width:228px;height:26px}
+.top nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px}
+
+main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 48px}
+.prosa{max-width:760px}
+.prosa table{width:100%;border-collapse:collapse;margin:0 0 1.2em;background:#fff;border:var(--borde);font-size:15px}
+.prosa th,.prosa td{border:1px solid var(--tinta);padding:8px 10px;text-align:left;vertical-align:top}
+.prosa th{background:var(--amarillo)}
+.tabla{overflow-x:auto;margin-bottom:1.2em}
+.tabla table{margin:0;min-width:520px}
+
+.migas{font-size:14px;margin:4px 0 14px}
+.migas ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.migas li{margin:0}
+.migas li+li::before{content:'›';margin-right:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:10px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);font-size:16px;cursor:pointer;font-family:inherit;transition:transform .12s}
+.btn:hover{color:#fff;transform:translate(-1px,-1px)}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn.sec:hover{color:var(--azul)}
+.btn.rosa{background:var(--rosa)}
+
+.caja{background:#fff;border:var(--borde);border-radius:16px;box-shadow:var(--sombra);padding:clamp(18px,3vw,28px);margin:28px 0}
+.caja.amarilla{background:var(--amarillo)}
+.caja h2:first-child,.caja h3:first-child{margin-top:0}
+
+.grid-ofi{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:16px 0 8px;padding:0;list-style:none}
+.grid-ofi li{margin:0}
+.grid-ofi a{display:block;background:#fff;border:var(--borde);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);padding:14px;text-decoration:none;color:var(--tinta);height:100%}
+.grid-ofi a:hover{color:var(--tinta);transform:translate(-1px,-1px)}
+.grid-ofi b{display:block;font-family:'Bowlby One',sans-serif;font-weight:400;color:var(--azul);font-size:19px;margin-top:10px}
+.grid-ofi a>span{font-size:15px}
+
+.guias{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;list-style:none;padding:0}
+.guias li{margin:0;background:#fff;border:var(--borde);border-radius:14px;padding:16px;box-shadow:4px 4px 0 var(--azul)}
+.guias a{font-weight:700;font-size:18px}
+
+/* Tarjeta (vista previa, plantillas e impresión) */
+.tj{container-type:inline-size;width:100%;aspect-ratio:1050/600;border-radius:4.5cqw;position:relative;overflow:hidden;font-family:'Work Sans',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tj-in{position:absolute;inset:0;padding:6cqw 6.5cqw;display:flex;flex-direction:column;justify-content:space-between}
+.tj-f{background:var(--c,#ff48b0);color:var(--t,#fff)}
+.tj-top{display:flex;align-items:center;gap:4cqw}
+.tj-logo{flex:none;width:15cqw;height:15cqw;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--c);font:400 8cqw/1 'Bowlby One',sans-serif}
+.tj-logo img{width:100%;height:100%;object-fit:cover}
+.tj-name{font:400 8.4cqw/1.05 'Bowlby One',sans-serif;overflow-wrap:anywhere}
+.tj-prem{display:inline-block;max-width:100%;background:var(--p,#ffe800);color:#1c1c1c;border-radius:99px;padding:1.6cqw 4cqw;font-weight:700;font-size:4.2cqw;line-height:1.2}
+.tj-rule{font-size:3.6cqw;font-weight:600;opacity:.92;margin-bottom:1.4cqw}
+.tj-b{background:#fff;border:1cqw solid var(--c,#ff48b0);color:#1c1c1c}
+.tj-b .tj-in{padding:4.6cqw 5.6cqw}
+.tj-bh{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
+.tj-bt{font:400 5.2cqw/1 'Bowlby One',sans-serif;color:var(--c2,var(--c))}
+.tj-bn{font-size:3.2cqw;font-weight:600}
+.tj-g{display:grid;grid-template-columns:repeat(var(--cols,5),1fr);gap:2.6cqw;margin:0 auto;width:var(--gw,86%)}
+.tj-g i{aspect-ratio:1;border-radius:50%;border:.75cqw solid var(--c2,var(--c));display:block}
+.tj-g i:last-child{border-style:dashed;background:var(--p2,#ffe80055)}
+.tj-bf{font-size:3cqw;display:flex;justify-content:space-between;gap:3cqw}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:12px 0 18px}
+.duo figure{margin:0}
+.duo figcaption{font-size:14px;font-weight:600;margin-top:8px}
+.duo .tj{box-shadow:5px 5px 0 var(--tinta)}
+
+/* Sección Almendro */
+.alm{background:#fff;border:3px solid var(--azul);border-radius:18px;box-shadow:8px 8px 0 var(--rosa);padding:clamp(20px,4vw,36px);margin:40px 0}
+.alm h2{margin-top:0}
+.alm ul{list-style:none;padding:0;font-weight:600}
+.alm .contra{font-size:15px;background:var(--papel);border-left:5px solid var(--amarillo);padding:10px 14px}
+.alm .btn{font-size:19px;min-height:56px;padding:12px 26px;background:var(--rosa);border-color:var(--azul);box-shadow:5px 5px 0 var(--azul)}
+.pasos{counter-reset:p;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pasos li{counter-increment:p;background:var(--papel);border:var(--borde);border-radius:12px;padding:14px;margin:0}
+.pasos li::before{content:counter(p);display:flex;width:34px;height:34px;border-radius:50%;background:var(--amarillo);border:var(--borde);align-items:center;justify-content:center;font:400 16px 'Bowlby One',sans-serif;margin-bottom:8px}
+
+.sticky{display:none}
+@media (max-width:760px){
+  .has-sticky .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;height:52px;align-items:center;justify-content:center;background:var(--azul);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-top:3px solid var(--rosa);z-index:5}
+  .has-sticky{padding-bottom:52px}
+  .duo{grid-template-columns:1fr}
+  .top{padding-top:10px;padding-bottom:6px}
+  .top nav{gap:0 14px;font-size:14px}
+}
+
+.pie{background:var(--azul);color:var(--papel);padding:24px clamp(16px,4vw,40px);font-size:15px}
+.pie nav{display:flex;gap:6px 22px;flex-wrap:wrap}
+.pie a{color:#fff;display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+.pie a:hover{color:var(--amarillo)}
+.pie p{margin:8px 0 0}
+.pie::after{content:'Un proyecto de Almendro Labs';display:block;margin-top:10px;font-size:13px;color:var(--amarillo)}
+.propiedad::before{content:'Un proyecto de Almendro Labs.';font-weight:700}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,25 @@
+# Tarjeta de Sellos
+
+> Sitio en español para dueños de negocios que quieren hacer su tarjeta de sellos: un generador gratis que corre en el navegador (descarga PNG 1050×600 y PDF para imprimir 10 tarjetas de 8.5 × 5.5 cm por hoja, A4 o carta), plantillas por oficio y guías prácticas.
+
+## Generador
+- [Generador de tarjeta de sellos](https://tarjetadesellos.com/): oficio, nombre, 6/8/10/12 sellos, premio, color y logo. No guarda datos.
+
+## Plantillas por oficio
+- [Todas las plantillas](https://tarjetadesellos.com/plantillas/)
+- [Cafetería](https://tarjetadesellos.com/plantillas/cafeteria/): 10 sellos
+- [Barbería](https://tarjetadesellos.com/plantillas/barberia/): 6 sellos
+- [Salón de uñas](https://tarjetadesellos.com/plantillas/unas/): 6 sellos
+- [Panadería](https://tarjetadesellos.com/plantillas/panaderia/): 10 sellos
+- [Lavado de autos](https://tarjetadesellos.com/plantillas/lavado-de-autos/): 8 sellos
+- [Restaurante](https://tarjetadesellos.com/plantillas/restaurante/): 8 sellos
+
+## Guías
+- [Índice de guías](https://tarjetadesellos.com/guias/)
+- [Cuántos sellos poner y qué premio dar](https://tarjetadesellos.com/guias/cuantos-sellos-y-que-premio/)
+- [Cómo imprimir tu tarjeta de sellos](https://tarjetadesellos.com/guias/imprimir-tu-tarjeta-de-sellos/)
+- [Tu tarjeta de sellos en el celular](https://tarjetadesellos.com/guias/tarjeta-de-sellos-en-el-celular/): Apple Wallet y Google Wallet; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://tarjetadesellos.com/sobre-nosotros/)
+- [Privacidad](https://tarjetadesellos.com/privacidad/)

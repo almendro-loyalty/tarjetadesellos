@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Generator from '../components/Generator.astro';
+import Card from '../components/Card.astro';
+import Almendro from '../components/Almendro.astro';
+import Guias from '../components/Guias.astro';
+import { OFICIOS } from '../data/oficios';
+---
+<Base
+  title="Tarjeta de sellos gratis: diseña e imprime la tuya"
+  description="Haz tu tarjeta de sellos en un minuto: elige oficio, sellos y premio, y descárgala en PNG o en PDF para imprimir 10 por hoja. Gratis y sin registro."
+  path="/"
+  sticky="home"
+>
+  <Generator />
+
+  <section class="prosa" aria-labelledby="que-es">
+    <h2 id="que-es">¿Qué es una tarjeta de sellos?</h2>
+    <p>Es una tarjeta del tamaño de una tarjeta de presentación con una fila de círculos. Cada vez que tu cliente te compra, le pones un sello en un círculo. Cuando los llena todos, se lleva el premio que tú elegiste: un café, un corte, un lavado.</p>
+    <p>Funciona porque es simple. El cliente ve cuánto le falta, tú no necesitas sistema ni registro, y la tarjeta le recuerda tu negocio cada vez que abre la cartera. Es la forma más directa de tener un cliente frecuente.</p>
+    <h3>Lo que necesitas para empezar</h3>
+    <ol>
+      <li><b>La tarjeta.</b> Arriba la diseñas y la descargas lista para imprimir.</li>
+      <li><b>Un sello de goma propio.</b> Con tu logo o una forma que no se consiga en cualquier papelería.</li>
+      <li><b>Una regla clara.</b> Un sello por visita, cuántos sellos y qué premio. Si dudas, lee la guía de <a href="/guias/cuantos-sellos-y-que-premio/">cuántos sellos y qué premio</a>.</li>
+      <li><b>Dónde imprimirla.</b> En casa o en una imprenta; en la guía para <a href="/guias/imprimir-tu-tarjeta-de-sellos/">imprimir tu tarjeta de sellos</a> te decimos qué papel pedir.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="plantillas-h">
+    <h2 id="plantillas-h">Plantillas de tarjeta de sellos por oficio</h2>
+    <p class="prosa">Cada oficio tiene su ritmo: el café se compra a diario, el corte cada mes. Por eso cada plantilla trae el número de sellos y el premio que le van a ese negocio.</p>
+    <ul class="grid-ofi">
+      {OFICIOS.map((o) => (
+        <li><a href={`/plantillas/${o.slug}/`}>
+          <Card lado="f" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} label={`Ejemplo de tarjeta de sellos para ${o.titulo}`} />
+          <b>Para {o.titulo}</b>
+          <span>{o.sellos} sellos · {o.premio}</span>
+        </a></li>
+      ))}
+    </ul>
+    <p><a href="/plantillas/">Ver todas las plantillas →</a></p>
+  </section>
+
+  <Almendro campaign="home" />
+
+  <section aria-labelledby="guias-h">
+    <h2 id="guias-h">Guías para que tu tarjeta funcione</h2>
+    <Guias />
+    <p><a href="/guias/">Todas las guías →</a></p>
+  </section>
+</Base>

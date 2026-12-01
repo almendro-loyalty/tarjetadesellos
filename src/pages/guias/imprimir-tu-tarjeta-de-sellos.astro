@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Guias from '../../components/Guias.astro';
+import { breadcrumbLd, SITE } from '../../data/site';
+const path = '/guias/imprimir-tu-tarjeta-de-sellos/';
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Imprimir tu tarjeta de sellos', path }];
+const pasos = [
+  ['Diseña y elige el tamaño de hoja', 'En el generador arma tu tarjeta y marca A4 o carta, según el papel que vas a usar.'],
+  ['Haz una prueba en papel común', 'Imprime una hoja en papel normal, escala 100 %, sin márgenes. Mide una tarjeta: debe dar 8.5 × 5.5 cm.'],
+  ['Imprime los frentes', 'Pon tu papel grueso y manda a imprimir solo la hoja 1, la de los frentes.'],
+  ['Imprime los reversos', 'Voltea la hoja según tu impresora y manda la hoja 2, la de los círculos.'],
+  ['Corta siguiendo las marcas', 'Con cúter y regla metálica, o guillotina, corta de marca a marca: primero los cortes largos y luego los cortos.'],
+  ['Prueba tu sello', 'Sella una tarjeta de prueba y espera a que seque antes de guardarla junto a las demás.'],
+];
+const howTo = {
+  '@type': 'HowTo',
+  name: 'Cómo imprimir tu tarjeta de sellos en casa',
+  totalTime: 'PT30M',
+  supply: [{ '@type': 'HowToSupply', name: 'Papel grueso mate, A4 o carta' }, { '@type': 'HowToSupply', name: 'Tinta para sellos' }],
+  tool: [{ '@type': 'HowToTool', name: 'Impresora' }, { '@type': 'HowToTool', name: 'Cúter y regla metálica o guillotina' }, { '@type': 'HowToTool', name: 'Sello de goma' }],
+  step: pasos.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t, url: `${SITE}${path}#paso-${i + 1}` })),
+};
+const faq = [
+  ['¿De qué tamaño es una tarjeta de sellos?', 'El tamaño más práctico es el de una tarjeta de presentación: 8.5 × 5.5 cm. Cabe en cualquier cartera y entran 10 por hoja A4 o carta.'],
+  ['¿Qué papel uso para imprimir tarjetas de sellos?', 'Papel grueso, de 300 g o más, con acabado mate. El papel brillante o plastificado no absorbe bien la tinta del sello y se corre.'],
+  ['¿Puedo imprimir mis tarjetas de sellos en casa?', 'Sí. Con el PDF del generador imprimes 10 por hoja con marcas de corte. Revisa que tu impresora acepte papel grueso antes de comprar un paquete grande.'],
+];
+const faqLd = { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const crumbsLd = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Imprimir tu tarjeta de sellos', path }];
+---
+<Base
+  title="Tarjeta de sellos para imprimir: papel, tamaño y sellos"
+  description="Cómo imprimir tu tarjeta de sellos: tamaño 8.5 × 5.5 cm, qué papel pedir, qué sello de goma y tinta usar, y cuántas imprimir. Con PDF de 10 por hoja."
+  path={path}
+  ld={[breadcrumbLd(crumbsLd), howTo, faqLd]}
+>
+  <Migas items={crumbs} />
+  <article class="prosa">
+    <h1>Cómo imprimir tu tarjeta de sellos</h1>
+    <p>Ya tienes el diseño. Ahora falta que la tarjeta aguante semanas en una cartera, que el sello no se corra y que no te quedes sin tarjetas un sábado. Esta guía cubre el tamaño, el papel, el sello de goma, la tinta, cómo cortar y cuántas imprimir.</p>
+
+    <div class="caja amarilla">
+      <h2>Lo esencial</h2>
+      <ul>
+        <li><b>Tamaño:</b> 8.5 × 5.5 cm, como una tarjeta de presentación.</li>
+        <li><b>Papel:</b> grueso (300 g o más) y mate.</li>
+        <li><b>Sello de goma:</b> propio, de 7.5 a 9 mm de diámetro, según cuántos sellos lleve tu tarjeta.</li>
+        <li><b>Primera tanda:</b> la que te alcance para un mes; después ajustas.</li>
+      </ul>
+    </div>
+
+    <h2>El tamaño: 8.5 × 5.5 cm</h2>
+    <p>Una tarjeta de sellos tiene que caber donde el cliente guarda sus tarjetas: la cartera, la funda del celular, el bolsillo de la camisa. El tamaño de una tarjeta de presentación (8.5 × 5.5 cm) es el que mejor entra en todos lados y el que cualquier imprenta conoce.</p>
+    <p>Con ese tamaño caben 10 tarjetas por hoja en dos columnas de cinco, tanto en A4 como en carta. Es lo que arma el PDF del <a href="/#generador">generador</a>.</p>
+    <p><b>Ojo con la hoja carta:</b> en carta las cinco filas casi llegan al borde de arriba y de abajo. Si tu impresora no imprime sin márgenes, la primera y la última fila pueden salir con un filo blanco. Haz siempre la prueba en papel común (paso 2) antes de usar el papel bueno.</p>
+
+    <h2>Qué papel pedir</h2>
+    <p>El papel es lo que hace que una tarjeta dure. Lo que tienes que pedir en la papelería o en la imprenta:</p>
+    <ul>
+      <li><b>Grueso.</b> Pide papel o cartulina de 300 g o más. Una tarjeta delgada se dobla en la primera semana dentro de la cartera.</li>
+      <li><b>Mate, no brillante.</b> La tinta de los sellos de goma necesita un papel que la absorba. En papel brillante o plastificado la tinta se queda encima, tarda en secar y se corre con el dedo.</li>
+      <li><b>Blanco o crema</b> para el reverso. Los círculos se ven mejor y el sello resalta.</li>
+      <li><b>Si tu negocio es húmedo o grasoso</b> (lavado de autos, panadería), pregunta por papel con un recubrimiento mate que aguante el agua pero que todavía acepte tinta. Prueba un sello antes de encargar todo.</li>
+    </ul>
+    <p>Sobre precios: cambian mucho de un país y de una imprenta a otra, así que no te damos cifras. Pide al menos 3 cotizaciones con las mismas especificaciones (tamaño, gramaje, acabado, impresión a dos caras y cantidad) para compararlas parejo.</p>
+
+    <h3>¿En casa o en imprenta?</h3>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>En casa con el PDF</th><th>En imprenta</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cuándo conviene</th><td>Primer lote de prueba, pocos clientes, cambios seguidos</td><td>Cuando ya sabes que el diseño funciona y necesitas cientos</td></tr>
+        <tr><th scope="row">Papel</th><td>El que acepte tu impresora (revisa el gramaje máximo)</td><td>Más grueso y con mejores acabados</td></tr>
+        <tr><th scope="row">Corte</th><td>Tú, con cúter y regla o guillotina</td><td>Lo hacen ellos, parejo</td></tr>
+        <tr><th scope="row">Qué llevas</th><td>El PDF del generador</td><td>Los PNG de frente y reverso, y el tamaño final 8.5 × 5.5 cm</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="pasos">Paso a paso para imprimir en casa</h2>
+    <ol>
+      {pasos.map(([n, t], i) => <li id={`paso-${i + 1}`}><b>{n}.</b> {t}</li>)}
+    </ol>
+    <p><b>Sobre la doble cara.</b> Todas las tarjetas de la hoja son iguales, así que no importa si el reverso queda una columna corrida: cada frente va a tener un reverso detrás. Lo que sí importa es que la hoja entre derecha. Si tu impresora tiene impresión a doble cara automática, úsala; si no, imprime la hoja 1, vuelve a meterla volteada y manda la hoja 2.</p>
+    <p><b>Al imprimir desde el navegador</b>, elige «Guardar como PDF» si vas a llevarlo a otra computadora, o tu impresora directamente. Revisa siempre: escala al 100 % (no «ajustar a la página»), márgenes en «ninguno» y gráficos de fondo activados, para que el color del frente salga.</p>
+
+    <h2>El sello de goma</h2>
+    <p>El sello es lo que valida la visita. Si usas uno genérico de papelería (una estrella, una carita), cualquiera puede comprar el mismo y llenar su tarjeta en casa. Por eso conviene uno propio.</p>
+    <ul>
+      <li><b>Con tu logo o una forma tuya</b>: un grano de café, unas tijeras, una gota. Lo hacen en casi cualquier lugar que fabrique sellos.</li>
+      <li><b>Autoentintable o de cojín.</b> El autoentintable es más rápido en la caja; el de cojín te deja cambiar el color de la tinta.</li>
+      <li><b>Del tamaño del círculo.</b> En las tarjetas del generador, el círculo mide así:</li>
+    </ul>
+    <div class="tabla"><table>
+      <thead><tr><th>Sellos en la tarjeta</th><th>Círculo impreso (aprox.)</th><th>Sello de goma recomendado</th></tr></thead>
+      <tbody>
+        <tr><td>6</td><td>9.8 mm</td><td>hasta 9 mm</td></tr>
+        <tr><td>8</td><td>9.3 mm</td><td>hasta 8.5 mm</td></tr>
+        <tr><td>10</td><td>9 mm</td><td>hasta 8 mm</td></tr>
+        <tr><td>12</td><td>8.5 mm</td><td>hasta 7.5 mm</td></tr>
+      </tbody>
+    </table></div>
+    <p>Las medidas salen del diseño del generador en tamaño 8.5 × 5.5 cm. Si tu imprenta cambia el tamaño, mide un círculo de la prueba impresa antes de encargar el sello.</p>
+
+    <h2>La tinta</h2>
+    <ul>
+      <li><b>En papel mate</b>, una tinta común para sellos funciona bien. Deja secar unos segundos antes de devolver la tarjeta.</li>
+      <li><b>En papel con recubrimiento</b>, busca tinta de secado rápido o la que el fabricante indique para papel recubierto. Prueba en una tarjeta antes de usarla con clientes.</li>
+      <li><b>Un color que contraste</b> con el reverso: si el reverso es blanco con círculos de color, una tinta oscura se lee siempre.</li>
+      <li><b>Una sola tinta</b> para todos los que sellan. Si cada turno usa un color, es más difícil notar sellos que no salieron de tu caja.</li>
+    </ul>
+
+    <h2>Cuántas tarjetas imprimir</h2>
+    <p>Imprime lo que necesitas para el primer mes, no para el año. Así, si cambias el premio o el número de sellos, no tiras cajas de tarjetas. Una forma de calcularlo:</p>
+    <ol>
+      <li>Cuenta cuántos clientes distintos atiendes en un día normal.</li>
+      <li>Estima cuántos de ellos son clientes que repiten. Tu cajero lo sabe a ojo.</li>
+      <li>Esa cantidad es, más o menos, cuántas tarjetas vas a entregar los primeros días. Súmale lo que crees que entregarás a clientes nuevos durante el mes.</li>
+    </ol>
+    <p><b>Ejemplo:</b> si atiendes a 60 clientes al día y calculas que 20 repiten seguido, los primeros días entregarás unas 20 tarjetas y después unas pocas al día a clientes nuevos. Un primer lote de 100 a 200 te alcanza para ver cómo funciona: son 10 a 20 hojas con el PDF de 10 por hoja.</p>
+    <p>Cuando la tarjeta se llena y entregas el premio, dale una tarjeta nueva en ese momento. Así el cliente sale con el primer sello de la siguiente.</p>
+
+    <h2>Cómo evitar trampas</h2>
+    <ul>
+      <li>Usa tu sello propio y guárdalo en la caja, no a la vista.</li>
+      <li>Pide al cliente que escriba su nombre en la tarjeta: las tarjetas «de nadie» se prestan.</li>
+      <li>Si te preocupa, pon tus iniciales junto a cada sello. Toma un segundo.</li>
+      <li>Anota en una libreta cuántos premios entregas al mes. Si de pronto se disparan, revisa.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+
+    <div class="caja">
+      <h2>Lista para imprimir</h2>
+      <p>Arma tu tarjeta en el <a href="/#generador">generador</a> y descarga el PDF de 10 por hoja. Si no sabes cuántos sellos poner, lee primero <a href="/guias/cuantos-sellos-y-que-premio/">cuántos sellos y qué premio</a>, o parte de una <a href="/plantillas/">plantilla por oficio</a>.</p>
+      <a class="btn" href="/#generador">Abrir el generador</a>
+    </div>
+  </article>
+  <h2>Sigue con</h2>
+  <Guias excepto={path} />
+</Base>

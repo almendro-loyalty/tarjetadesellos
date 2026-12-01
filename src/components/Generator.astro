@@ -1,0 +1,318 @@
+---
+import Card from './Card.astro';
+import { OFICIOS, COLORES } from '../data/oficios';
+const o = OFICIOS[0];
+const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ key, n: ejemploNegocio, p: premio, s: sellos, c: color }));
+---
+<section class="gen" id="generador" aria-labelledby="gen-h1">
+  <div class="gen-intro">
+    <h1 id="gen-h1">Arma tu tarjeta de sellos en 1 minuto</h1>
+    <p class="gen-lead">Elige tu oficio, escribe el nombre y el premio, y descárgala en PNG o en PDF para imprimir 10 por hoja. Gratis y sin registrarte.</p>
+  </div>
+
+  <div class="gen-prev" aria-live="polite">
+    <Card lado="f" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} label="Vista previa del frente de tu tarjeta" />
+    <Card lado="b" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} label="Vista previa del reverso de tu tarjeta" />
+  </div>
+
+  <form class="gen-ctl" id="gen-form" onsubmit="return false">
+    <fieldset>
+      <legend>Tu oficio</legend>
+      <div class="chips" data-g="oficio">
+        {OFICIOS.map((x, i) => <button type="button" class="chip" data-v={x.key} aria-pressed={i === 0 ? 'true' : 'false'}>{x.boton}</button>)}
+      </div>
+    </fieldset>
+    <label for="g-nombre">Nombre del negocio</label>
+    <input id="g-nombre" name="nombre" type="text" maxlength="40" value={o.ejemploNegocio} autocomplete="organization">
+    <fieldset>
+      <legend>Número de sellos</legend>
+      <div class="chips" data-g="sellos">
+        {[6, 8, 10, 12].map((n) => <button type="button" class="num" data-v={n} aria-pressed={n === o.sellos ? 'true' : 'false'}>{n}</button>)}
+      </div>
+    </fieldset>
+    <label for="g-premio">Premio</label>
+    <input id="g-premio" name="premio" type="text" maxlength="40" value={o.premio}>
+    <fieldset>
+      <legend>Color principal</legend>
+      <div class="chips" data-g="color">
+        {COLORES.map((c) => <button type="button" class="sw" data-v={c.hex} style={`background:${c.hex}`} aria-label={c.nombre} aria-pressed={c.hex === o.color ? 'true' : 'false'}></button>)}
+      </div>
+    </fieldset>
+    <p class="lbl" id="logo-l">Tu logo (opcional)</p>
+    <div class="logo-row">
+      <input class="vh" id="g-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-labelledby="logo-l">
+      <label class="btn sec mini" for="g-logo">Subir logo</label>
+      <button type="button" class="btn sec mini" id="g-quitar" hidden>Quitar logo</button>
+    </div>
+    <p class="nota">Tu logo no sale de tu navegador: no lo subimos a ningún servidor.</p>
+
+    <div class="gen-out">
+      <p class="out-t">Descargar</p>
+      <div class="out-row">
+        <button type="button" class="btn" id="g-png-f">PNG frente</button>
+        <button type="button" class="btn" id="g-png-b">PNG reverso</button>
+      </div>
+      <fieldset class="hoja-tam">
+        <legend>Tamaño de hoja para imprimir</legend>
+        <label><input type="radio" name="hoja" value="A4" checked> A4</label>
+        <label><input type="radio" name="hoja" value="letter"> Carta</label>
+      </fieldset>
+      <button type="button" class="btn rosa" id="g-print">PDF para imprimir (10 por hoja)</button>
+      <p class="nota">En la ventana de impresión elige «Guardar como PDF» o tu impresora, escala 100 % y sin márgenes. Salen 2 hojas: frentes y reversos.</p>
+    </div>
+  </form>
+  <div class="gen-cel">
+    <a class="btn sec" href="/guias/tarjeta-de-sellos-en-el-celular/">Ponla en el celular de tus clientes →</a>
+  </div>
+</section>
+<script type="application/json" id="gen-data" set:html={JSON.stringify(data)} />
+
+<style is:global>
+.gen{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-areas:'intro prev' 'ctl prev' 'ctl cel';gap:6px 40px;padding:8px 0 24px;align-items:start}
+.gen-intro{grid-area:intro}
+.gen-lead{font-size:17px;max-width:42ch}
+.gen-prev{grid-area:prev;display:grid;gap:22px;max-width:520px;width:100%;justify-self:center;position:sticky;top:16px;padding:6px 8px 8px 0}
+.gen-prev .tj{box-shadow:8px 8px 0 var(--azul)}
+.gen-prev .tj-b{box-shadow:6px 6px 0 var(--tinta);width:88%;justify-self:end}
+.gen-ctl{grid-area:ctl}
+.gen-cel{grid-area:cel;justify-self:center;max-width:520px;width:100%}
+.gen-ctl fieldset{border:0;padding:0;margin:0 0 12px}
+.gen-ctl legend,.gen-ctl>label,.gen-ctl .lbl{display:block;font-size:14px;font-weight:700;margin:0 0 6px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px 'Work Sans',sans-serif;min-height:44px;padding:8px 14px;border:var(--borde);background:#fff;border-radius:999px;cursor:pointer;color:var(--tinta)}
+.chip[aria-pressed=true]{background:var(--amarillo)}
+.num{font:700 16px 'Work Sans',sans-serif;width:52px;height:46px;border:var(--borde);background:#fff;cursor:pointer;color:var(--tinta)}
+.num[aria-pressed=true]{background:var(--rosa);color:#fff}
+.sw{width:46px;height:46px;border-radius:50%;border:var(--borde);cursor:pointer}
+.sw[aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:3px}
+.gen-ctl input[type=text]{width:100%;font:400 17px 'Work Sans',sans-serif;min-height:48px;padding:8px 12px;border:var(--borde);border-radius:10px;background:#fff;margin-bottom:12px}
+.logo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo-row input:focus-visible+label{outline:3px solid var(--rosa);outline-offset:2px}
+.btn.mini{min-height:44px;padding:6px 12px;font-size:14px;box-shadow:2px 2px 0 var(--tinta)}
+.nota{font-size:14px;margin:6px 0 12px;opacity:.85}
+.gen-out{background:#fff;border:var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:16px;margin-top:8px}
+.out-t{font-weight:700;margin:0 0 8px}
+.out-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.out-row .btn{flex:1 1 130px}
+.hoja-tam{display:flex;gap:18px;align-items:center}
+.hoja-tam label{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:600}
+.hoja-tam legend{width:100%}
+#g-print{width:100%}
+#hoja{display:none}
+@media (max-width:860px){
+  .gen{grid-template-columns:1fr;grid-template-areas:'intro' 'prev' 'ctl' 'cel';gap:10px}
+  .gen-prev{position:static;gap:14px;padding-right:8px}
+  .gen-prev .tj{box-shadow:5px 5px 0 var(--azul)}
+  .gen-prev .tj-b{box-shadow:4px 4px 0 var(--tinta)}
+  .gen-intro h1{font-size:30px;margin-bottom:.3em}
+  .gen-lead{font-size:15.5px;margin-bottom:.4em}
+}
+@media print{
+  @page{margin:0}
+  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  body>*:not(#hoja){display:none!important}
+  #hoja{display:block}
+  .sheet{position:relative;overflow:hidden;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .sheet .grid{position:absolute;display:grid;grid-template-columns:85mm 85mm;grid-auto-rows:55mm}
+  .sheet .tj{width:85mm;height:55mm;aspect-ratio:auto;border-radius:0;box-shadow:none;container-type:inline-size}
+  .sheet .mk{position:absolute;background:#000}
+}
+</style>
+
+<script>
+import { GW } from '../data/card';
+type D = { key: string; n: string; p: string; s: number; c: string };
+const DATA: D[] = JSON.parse(document.getElementById('gen-data')!.textContent!);
+const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+const $$ = (s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<HTMLElement>(s));
+const form = $('#gen-form');
+const nombre = $<HTMLInputElement>('#g-nombre');
+const premio = $<HTMLInputElement>('#g-premio');
+const fileIn = $<HTMLInputElement>('#g-logo');
+const quitar = $<HTMLButtonElement>('#g-quitar');
+const F = $('.gen-prev [data-card=f]');
+const B = $('.gen-prev [data-card=b]');
+const st = { oficio: DATA[0].key, s: DATA[0].s, c: DATA[0].c, logo: '' as string };
+let img: HTMLImageElement | null = null;
+let editado = false;
+
+function vars(el: HTMLElement) {
+  const claro = st.c === '#ffe800';
+  const v: Record<string, string> = {
+    '--c': st.c, '--t': claro ? '#1c1c1c' : '#fff', '--p': claro ? '#fff' : '#ffe800',
+    '--c2': claro ? '#1c1c1c' : st.c, '--p2': claro ? '#ffe80088' : st.c + '22',
+    '--cols': String(st.s / 2), '--gw': GW[st.s],
+  };
+  for (const k in v) el.style.setProperty(k, v[k]);
+}
+function pressed(g: string, v: string) {
+  $$(`[data-g=${g}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+}
+function render() {
+  const n = nombre.value.trim() || 'Tu negocio';
+  const p = premio.value.trim() || 'Tu premio';
+  vars(F); vars(B);
+  $('[data-f=name]', F).textContent = n;
+  $('[data-f=name2]', B).textContent = n;
+  $('[data-f=premio]', F).textContent = p;
+  $('[data-f=n]', F).textContent = String(st.s);
+  $('[data-f=n2]', B).textContent = String(st.s);
+  const lg = $('[data-f=logo]', F);
+  lg.innerHTML = '';
+  if (st.logo) { const i = new Image(); i.alt = ''; i.src = st.logo; lg.appendChild(i); }
+  else lg.textContent = n.charAt(0).toUpperCase();
+  $('[data-f=grid]', B).innerHTML = '<i></i>'.repeat(st.s);
+  pressed('sellos', String(st.s)); pressed('color', st.c); pressed('oficio', st.oficio);
+  quitar.hidden = !st.logo;
+}
+function setOficio(k: string, forzar = false) {
+  const d = DATA.find((x) => x.key === k);
+  if (!d) return;
+  st.oficio = d.key; st.s = d.s; st.c = d.c;
+  if (forzar || !editado) { nombre.value = d.n; premio.value = d.p; editado = false; }
+  render();
+}
+form.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest('button');
+  if (!b || !b.dataset.v) return;
+  const g = (b.parentElement as HTMLElement).dataset.g;
+  if (g === 'oficio') setOficio(b.dataset.v);
+  else if (g === 'sellos') { st.s = +b.dataset.v; render(); }
+  else if (g === 'color') { st.c = b.dataset.v; render(); }
+});
+[nombre, premio].forEach((i) => i.addEventListener('input', () => { editado = true; render(); }));
+fileIn.addEventListener('change', () => {
+  const f = fileIn.files && fileIn.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { st.logo = String(r.result); img = new Image(); img.src = st.logo; render(); };
+  r.readAsDataURL(f);
+});
+quitar.addEventListener('click', () => { st.logo = ''; img = null; fileIn.value = ''; render(); });
+
+// ---------- PNG 1050×600 ----------
+const W = 1050, H = 600, U = W / 100; // U = 1cqw
+function rr(x: CanvasRenderingContext2D, a: number, b: number, w: number, h: number, r: number) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+function lines(x: CanvasRenderingContext2D, t: string, max: number): string[] {
+  const ws = t.split(/\s+/); let out: string[] = []; let cur = '';
+  for (const w of ws) { const tr = cur ? cur + ' ' + w : w; if (x.measureText(tr).width > max && cur) { out = out.concat(cur); cur = w; } else cur = tr; }
+  return out.concat(cur);
+}
+async function draw(lado: 'f' | 'b'): Promise<HTMLCanvasElement> {
+  await Promise.all(['400 40px "Bowlby One"', '600 40px "Work Sans"', '700 40px "Work Sans"'].map((f) => document.fonts.load(f)));
+  if (img && !img.complete) await new Promise((r) => { img!.onload = r; img!.onerror = r; });
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d')!;
+  const claro = st.c === '#ffe800';
+  const n = nombre.value.trim() || 'Tu negocio', p = premio.value.trim() || 'Tu premio';
+  x.textBaseline = 'alphabetic';
+  if (lado === 'f') {
+    rr(x, 0, 0, W, H, 4.5 * U); x.fillStyle = st.c; x.fill();
+    const L = 6.5 * U, T = 6 * U, D = 15 * U;
+    x.save(); x.beginPath(); x.arc(L + D / 2, T + D / 2, D / 2, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip();
+    if (img) {
+      const s = Math.max(D / img.naturalWidth, D / img.naturalHeight) || 1;
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      x.drawImage(img, L + (D - w) / 2, T + (D - h) / 2, w, h);
+    } else {
+      x.fillStyle = st.c; x.font = `400 ${8 * U}px "Bowlby One"`; x.textAlign = 'center';
+      x.fillText(n.charAt(0).toUpperCase(), L + D / 2, T + D / 2 + 3 * U); x.textAlign = 'left';
+    }
+    x.restore();
+    x.fillStyle = claro ? '#1c1c1c' : '#fff';
+    let fs = 8.4 * U; const maxW = W - L * 2 - D - 4 * U;
+    x.font = `400 ${fs}px "Bowlby One"`;
+    let ls = lines(x, n, maxW);
+    while (ls.length > 2 && fs > 5 * U) { fs -= 4; x.font = `400 ${fs}px "Bowlby One"`; ls = lines(x, n, maxW); }
+    const tx = L + D + 4 * U, lh = fs * 1.05, ty = T + D / 2 - (ls.length * lh) / 2 + fs * 0.82;
+    ls.forEach((l, i) => x.fillText(l, tx, ty + i * lh));
+    // premio
+    x.font = `700 ${4.2 * U}px "Work Sans"`;
+    const pw = Math.min(x.measureText(p).width, W - L * 2 - 8 * U), ph = 4.2 * U * 1.2 + 3.2 * U, py = H - T - ph;
+    rr(x, L, py, pw + 8 * U, ph, ph / 2); x.fillStyle = claro ? '#fff' : '#ffe800'; x.fill();
+    x.fillStyle = '#1c1c1c'; x.fillText(p, L + 4 * U, py + ph / 2 + 1.5 * U, W - L * 2 - 8 * U);
+    x.font = `600 ${3.6 * U}px "Work Sans"`; x.fillStyle = claro ? '#1c1c1c' : '#fff';
+    x.fillText(`Junta ${st.s} sellos y llévate:`, L, py - 1.4 * U - 0.8 * U);
+  } else {
+    const c2 = claro ? '#1c1c1c' : st.c, bw = U;
+    rr(x, 0, 0, W, H, 4.5 * U); x.fillStyle = st.c; x.fill();
+    rr(x, bw, bw, W - 2 * bw, H - 2 * bw, 3.5 * U); x.fillStyle = '#fff'; x.fill();
+    const L = bw + 5.6 * U, T = bw + 4.6 * U;
+    x.fillStyle = c2; x.font = `400 ${5.2 * U}px "Bowlby One"`; x.fillText('Sello por visita', L, T + 4.4 * U);
+    x.fillStyle = '#1c1c1c'; x.font = `600 ${3.2 * U}px "Work Sans"`; x.textAlign = 'right';
+    x.fillText(n, W - L, T + 4.4 * U, W * 0.4); x.textAlign = 'left';
+    x.font = `400 ${3 * U}px "Work Sans"`;
+    x.fillText('Nombre: ____________________', L, H - T - 0.6 * U);
+    x.textAlign = 'right'; x.fillText(`Premio en el sello ${st.s}`, W - L, H - T - 0.6 * U); x.textAlign = 'left';
+    const cols = st.s / 2, gw = (W - 2 * L) * parseFloat(GW[st.s]) / 100, gap = 2.6 * U;
+    const d = (gw - gap * (cols - 1)) / cols, gh = d * 2 + gap;
+    const top = T + 5.2 * U, bot = H - T - 3.6 * U, gy = top + (bot - top - gh) / 2, gx = (W - gw) / 2;
+    x.lineWidth = 0.75 * U; x.strokeStyle = c2;
+    for (let i = 0; i < st.s; i++) {
+      const cx = gx + (i % cols) * (d + gap) + d / 2, cy = gy + Math.floor(i / cols) * (d + gap) + d / 2;
+      x.beginPath(); x.arc(cx, cy, d / 2 - x.lineWidth / 2, 0, 7);
+      if (i === st.s - 1) { x.fillStyle = claro ? '#ffe80088' : st.c + '22'; x.fill(); x.setLineDash([2 * U, 1.4 * U]); }
+      x.stroke(); x.setLineDash([]);
+    }
+  }
+  return cv;
+}
+function slug() { return (nombre.value.trim() || 'tarjeta').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tarjeta'; }
+async function png(lado: 'f' | 'b') {
+  const cv = await draw(lado);
+  cv.toBlob((b) => {
+    if (!b) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = `${slug()}-tarjeta-de-sellos-${lado === 'f' ? 'frente' : 'reverso'}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+}
+$('#g-png-f').addEventListener('click', () => png('f'));
+$('#g-png-b').addEventListener('click', () => png('b'));
+
+// ---------- Impresión: 10 por hoja, A4 o carta, marcas de corte ----------
+const PAGES: Record<string, [number, number]> = { A4: [210, 297], letter: [215.9, 279.4] };
+function hoja() {
+  const tam = ($<HTMLInputElement>('input[name=hoja]:checked')).value;
+  const [pw, ph] = PAGES[tam];
+  const gl = (pw - 170) / 2, gt = (ph - 275) / 2;
+  let style = $('#page-size');
+  if (!style) { style = document.createElement('style'); style.id = 'page-size'; document.head.appendChild(style); }
+  style.textContent = `@page{size:${tam === 'A4' ? 'A4' : 'letter'} portrait;margin:0}`;
+  let marks = '';
+  const len = Math.max(Math.min(5, gt - 1), 0.8), lenH = Math.min(6, gl - 2);
+  [0, 85, 170].forEach((dx) => {
+    const xx = gl + dx - 0.1;
+    marks += `<i class="mk" style="left:${xx}mm;top:0;width:.2mm;height:${len}mm"></i><i class="mk" style="left:${xx}mm;bottom:0;width:.2mm;height:${len}mm"></i>`;
+  });
+  for (let k = 0; k <= 5; k++) {
+    const yy = gt + k * 55 - 0.1;
+    marks += `<i class="mk" style="top:${yy}mm;left:${gl - lenH - 1}mm;height:.2mm;width:${lenH}mm"></i><i class="mk" style="top:${yy}mm;right:${gl - lenH - 1}mm;height:.2mm;width:${lenH}mm"></i>`;
+  }
+  let box = $('#hoja');
+  if (!box) { box = document.createElement('div'); box.id = 'hoja'; document.body.appendChild(box); }
+  box.innerHTML = '';
+  box.dataset.tam = tam;
+  [F, B].forEach((card) => {
+    const s = document.createElement('div');
+    s.className = 'sheet';
+    s.style.cssText = `width:${pw}mm;height:${ph}mm`;
+    s.innerHTML = marks + `<div class="grid" style="left:${gl}mm;top:${gt}mm"></div>`;
+    const g = $('.grid', s);
+    for (let i = 0; i < 10; i++) { const c = card.cloneNode(true) as HTMLElement; c.removeAttribute('aria-label'); g.appendChild(c); }
+    box!.appendChild(s);
+  });
+}
+$('#g-print').addEventListener('click', async () => { await document.fonts.ready; hoja(); window.print(); });
+(window as any).tsHoja = hoja;
+
+// Estado inicial desde la URL (?oficio=cafe) — lo usan los botones de las plantillas
+const q = new URLSearchParams(location.search);
+if (q.get('oficio')) setOficio(q.get('oficio')!, true); else render();
+</script>

@@ -1,0 +1,22 @@
+---
+import { cardVars } from '../data/card';
+interface Props { name: string; premio: string; sellos: number; color: string; lado: 'f' | 'b'; label?: string }
+const { name, premio, sellos, color, lado, label } = Astro.props;
+const circ = Array.from({ length: sellos });
+---
+{lado === 'f' ? (
+  <div class="tj tj-f" style={cardVars(color, sellos)} data-card="f" role="img" aria-label={label ?? `Frente de la tarjeta de sellos de ${name}`}>
+    <div class="tj-in">
+      <div class="tj-top"><span class="tj-logo" data-f="logo">{name.trim().charAt(0).toUpperCase()}</span><span class="tj-name" data-f="name">{name}</span></div>
+      <div><div class="tj-rule">Junta <span data-f="n">{sellos}</span> sellos y llévate:</div><div class="tj-prem" data-f="premio">{premio}</div></div>
+    </div>
+  </div>
+) : (
+  <div class="tj tj-b" style={cardVars(color, sellos)} data-card="b" role="img" aria-label={label ?? `Reverso de la tarjeta de sellos de ${name}, con ${sellos} círculos`}>
+    <div class="tj-in">
+      <div class="tj-bh"><span class="tj-bt">Sello por visita</span><span class="tj-bn" data-f="name2">{name}</span></div>
+      <div class="tj-g" data-f="grid">{circ.map(() => <i></i>)}</div>
+      <div class="tj-bf"><span>Nombre: ____________________</span><span>Premio en el sello <span data-f="n2">{sellos}</span></span></div>
+    </div>
+  </div>
+)}
