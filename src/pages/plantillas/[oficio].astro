@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Migas from '../../components/Migas.astro';
+import PlantillaDigital from '../../components/PlantillaDigital.astro';
 import { OFICIOS, bySlug, type Oficio } from '../../data/oficios';
 import { breadcrumbLd } from '../../data/site';
 
@@ -30,6 +31,7 @@ const tituloSeo = `Tarjeta de sellos para ${o.titulo}: plantilla gratis`;
     <figure><Card lado="f" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} /><figcaption>Frente</figcaption></figure>
     <figure><Card lado="b" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} /><figcaption>Reverso: {o.sellos} sellos, uno por visita</figcaption></figure>
   </div>
+  <PlantillaDigital slug={o.slug} />
   <p><a class="btn rosa" href={`/?oficio=${o.key}#generador`}>Abrir en el generador con este diseño</a></p>
 
   <div class="prosa">

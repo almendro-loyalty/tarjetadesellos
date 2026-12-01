@@ -1,0 +1,6 @@
+---
+import { almendroUrl } from '../data/site';
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<p class="pl-dig"><a class="btn" href={almendroUrl(`plantilla-${slug}`)} rel="sponsored noopener">Esta misma tarjeta, en el celular de tu cliente →</a></p>

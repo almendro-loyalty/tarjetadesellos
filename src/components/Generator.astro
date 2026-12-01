@@ -1,6 +1,7 @@
 ---
 import Card from './Card.astro';
 import { OFICIOS, COLORES } from '../data/oficios';
+import { almendroUrl } from '../data/site';
 const o = OFICIOS[0];
 const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ key, n: ejemploNegocio, p: premio, s: sellos, c: color }));
 ---
@@ -60,6 +61,27 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
       <button type="button" class="btn rosa" id="g-print">PDF para imprimir (10 por hoja)</button>
       <p class="nota">En la ventana de impresión elige «Guardar como PDF» o tu impresora, escala 100 % y sin márgenes. Salen 2 hojas: frentes y reversos.</p>
     </div>
+    <div class="aim" id="g-aim" role="region" aria-labelledby="aim-h" tabindex="-1" hidden>
+      <h3 id="aim-h">Tu tarjeta de papel está lista. Antes de imprimir 200:</h3>
+      <ul class="aim-l aim-no">
+        <li><b>Se pierde.</b> Se queda en otra cartera y tu cliente empieza de cero.</li>
+        <li><b>Se daña.</b> Se moja, se dobla y el sello se borra.</li>
+        <li><b>Se copia.</b> Cualquiera consigue un sello parecido.</li>
+        <li><b>No te deja datos.</b> No sabes quién vuelve ni a quién llamar para que regrese.</li>
+      </ul>
+      <p class="aim-t"><b>La digital no tiene esos problemas.</b></p>
+      <ul class="aim-l aim-si">
+        <li>Vive en el celular de tu cliente: Apple Wallet o Google Wallet, sin descargar ninguna app.</li>
+        <li>Sellas con un toque.</li>
+        <li>Ves quién vuelve y quién dejó de venir.</li>
+        <li>Le mandas una notificación cuando quieres que vuelva.</li>
+      </ul>
+      <p class="aim-t"><b>Usa estos mismos datos en el registro:</b></p>
+      <div class="aim-chip"><span id="g-chip"></span><button type="button" class="btn sec mini" id="g-copiar">Copiar</button></div>
+      <a class="btn rosa aim-cta" href={almendroUrl('descarga')} rel="sponsored noopener">Crea tu tarjeta digital&nbsp;· 7 días gratis →</a>
+      <p class="aim-n">Menos de $1 al día. Sin tarjeta de crédito.</p>
+      <button type="button" class="aim-x" id="g-papel">Seguir con mi tarjeta de papel</button>
+    </div>
   </form>
   <div class="gen-cel">
     <a class="btn sec" href="/guias/tarjeta-de-sellos-en-el-celular/">Ponla en el celular de tus clientes →</a>
@@ -99,6 +121,21 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
 .hoja-tam legend{width:100%}
 #g-print{width:100%}
 #hoja{display:none}
+.aim{background:#fff;border:3px solid var(--tinta);border-radius:14px;box-shadow:6px 6px 0 var(--azul);padding:12px 14px;margin:20px 0 8px;font-size:14px;line-height:1.3;scroll-margin-top:6px}
+.aim:focus{outline:0}
+.aim h3{font-size:18px;margin:0 0 8px}
+.aim-l{list-style:none;padding:0;margin:0 0 6px}
+.aim-l li{position:relative;padding-left:20px;margin-bottom:3px}
+.aim-l li::before{position:absolute;left:0;top:0;font-weight:700;font-size:15px;line-height:1.2}
+.aim-no li::before{content:'✗';color:var(--rosa)}
+.aim-si li::before{content:'✓';color:var(--azul)}
+.aim-t{margin:0 0 4px}
+.aim-chip{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.aim-chip span{flex:1;min-width:0;background:var(--papel);border:var(--borde);border-radius:12px;padding:6px 10px;font-weight:600;user-select:all}
+.aim-cta{display:flex;width:100%;font-size:19px;line-height:1.2;text-wrap:balance;min-height:56px;padding:8px 10px;text-align:center;border-color:var(--azul);box-shadow:4px 4px 0 var(--azul)}
+.aim-n{font-size:13px;margin:6px 0 0;text-align:center}
+.aim-x{display:block;margin:0 auto;min-height:44px;padding:0 10px;background:none;border:0;color:var(--azul);font:600 14px 'Work Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:861px){.aim{font-size:15px;line-height:1.4;padding:16px}.aim h3{font-size:20px}}
 @media (max-width:860px){
   .gen{grid-template-columns:1fr;grid-template-areas:'intro' 'prev' 'ctl' 'cel';gap:10px}
   .gen-prev{position:static;gap:14px;padding-right:8px}
@@ -273,8 +310,24 @@ async function png(lado: 'f' | 'b') {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }, 'image/png');
 }
-$('#g-png-f').addEventListener('click', () => png('f'));
-$('#g-png-b').addEventListener('click', () => png('b'));
+// ---------- Panel «Antes de imprimir»: una vez por visita, después de la descarga ----------
+const aim = $('#g-aim'), chip = $('#g-chip');
+let visto = false;
+function antes() {
+  if (visto) return;
+  visto = true;
+  chip.textContent = `${nombre.value.trim() || 'Tu negocio'} · ${st.s} sellos · ${premio.value.trim() || 'Tu premio'}`;
+  aim.hidden = false;
+  aim.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  aim.focus({ preventScroll: true });
+}
+$('#g-copiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(chip.textContent || ''); $('#g-copiar').textContent = 'Copiado'; }
+  catch { const r = document.createRange(); r.selectNodeContents(chip); const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(r); }
+});
+$('#g-papel').addEventListener('click', () => { aim.hidden = true; });
+$('#g-png-f').addEventListener('click', () => { png('f'); antes(); });
+$('#g-png-b').addEventListener('click', () => { png('b'); antes(); });
 
 // ---------- Impresión: 10 por hoja, A4 o carta, marcas de corte ----------
 const PAGES: Record<string, [number, number]> = { A4: [210, 297], letter: [215.9, 279.4] };
@@ -309,7 +362,7 @@ function hoja() {
     box!.appendChild(s);
   });
 }
-$('#g-print').addEventListener('click', async () => { await document.fonts.ready; hoja(); window.print(); });
+$('#g-print').addEventListener('click', async () => { await document.fonts.ready; hoja(); window.print(); antes(); });
 (window as any).tsHoja = hoja;
 
 // Estado inicial desde la URL (?oficio=cafe) — lo usan los botones de las plantillas

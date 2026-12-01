@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Generator from '../components/Generator.astro';
 import Card from '../components/Card.astro';
 import Almendro from '../components/Almendro.astro';
+import Comparativa from '../components/Comparativa.astro';
 import Guias from '../components/Guias.astro';
 import { OFICIOS } from '../data/oficios';
 ---
@@ -41,6 +42,8 @@ import { OFICIOS } from '../data/oficios';
     </ul>
     <p><a href="/plantillas/">Ver todas las plantillas →</a></p>
   </section>
+
+  <Comparativa />
 
   <Almendro campaign="home" />
 

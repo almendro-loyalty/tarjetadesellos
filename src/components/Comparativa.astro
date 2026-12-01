@@ -1,0 +1,21 @@
+---
+import { almendroUrl } from '../data/site';
+const filas: [string, string, string][] = [
+  ['Si tu cliente la pierde', 'Empieza de cero', 'Sigue en su celular'],
+  ['Con lluvia o en la lavadora', 'Se borra', 'No le pasa nada'],
+  ['Copiar el sello', 'Fácil', 'No hay sello que copiar'],
+  ['Saber quién vuelve', 'No', 'Sí, cliente por cliente'],
+  ['Recordarle que vuelva', 'No puedes', 'Le mandas una notificación'],
+  ['Costo', 'Imprenta y sellos de goma', 'Menos de $1 al día'],
+];
+---
+<section class="pvd" aria-labelledby="pvd-h">
+  <h2 id="pvd-h">¿Papel o digital?</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">Papel</th><th scope="col">Digital</th></tr></thead>
+    <tbody>
+      {filas.map(([q, p, d]) => <tr><th scope="row">{q}</th><td>{p}</td><td>{d}</td></tr>)}
+    </tbody>
+  </table>
+  <a class="btn rosa" href={almendroUrl('comparativa')} rel="sponsored noopener">Pásala a digital · 7 días gratis →</a>
+</section>

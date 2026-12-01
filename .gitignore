@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .astro/
+node_modules
+_entrega-b/
+CONSULTAS-TS-01b.md

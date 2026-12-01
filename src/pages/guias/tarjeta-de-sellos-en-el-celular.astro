@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import Guias from '../../components/Guias.astro';
 import Almendro from '../../components/Almendro.astro';
+import Comparativa from '../../components/Comparativa.astro';
 import { breadcrumbLd, SITE } from '../../data/site';
 const path = '/guias/tarjeta-de-sellos-en-el-celular/';
 const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Tarjeta de sellos en el celular', path }];
@@ -105,6 +106,8 @@ const crumbsLd = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias
       <li>¿Qué <b>no</b> hace? Un buen servicio te lo dice sin rodeos.</li>
     </ul>
   </article>
+
+  <Comparativa />
 
   <Almendro campaign="guia-celular" ampliada />
 

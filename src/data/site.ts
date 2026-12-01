@@ -1,7 +1,7 @@
 export const SITE = 'https://tarjetadesellos.com';
 export const NOMBRE = 'Tarjeta de Sellos';
 export const almendroUrl = (campaign: string) =>
-  `https://almendroapp.com/?utm_source=tarjetadesellos.com&utm_medium=referral&utm_campaign=${campaign}`;
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=tarjetadesellos.com&utm_medium=referral&utm_campaign=${campaign}`;
 
 export const NAV = [
   { href: '/#generador', label: 'Generador' },

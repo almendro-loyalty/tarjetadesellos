@@ -7,7 +7,7 @@ interface Props {
   description: string;
   path: string; // con barra final, p. ej. /plantillas/
   ld?: object[];
-  sticky?: string; // utm_campaign de la barra fija de Almendro (solo home y guía celular)
+  sticky?: string; // si existe, muestra la barra fija de Almendro (campaña siempre «barra»; solo home y guía celular)
 }
 const { title, description, path, ld = [], sticky } = Astro.props;
 const canonical = `${SITE}${path}`;
@@ -66,7 +66,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [websiteLd, orgLd, .
   <p>Tarjeta de Sellos · Diseña, imprime y usa tu tarjeta de sellos.</p>
 </footer>
 {sticky && (
-  <a class="sticky" href={almendroUrl(sticky)} rel="sponsored noopener">Tu tarjeta en el celular · Prueba Almendro →</a>
+  <a class="sticky" href={almendroUrl('barra')} rel="sponsored noopener">Tu tarjeta en el celular · Prueba Almendro →</a>
 )}
 </body>
 </html>
