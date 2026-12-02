@@ -8,7 +8,8 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
 <section class="gen" id="generador" aria-labelledby="gen-h1">
   <div class="gen-intro">
     <h1 id="gen-h1">Arma tu tarjeta de sellos en 1 minuto</h1>
-    <p class="gen-lead">Elige tu oficio, escribe el nombre y el premio, y descárgala en PNG o en PDF para imprimir 10 por hoja. Gratis y sin registrarte.</p>
+    <p class="frase">Elige tu oficio, escribe el premio y descárgala para imprimir.</p>
+    <a class="btn btn-heroe" href="#gen-form">Arma tu tarjeta</a>
   </div>
 
   <div class="gen-prev" aria-live="polite">
@@ -17,6 +18,7 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
   </div>
 
   <form class="gen-ctl" id="gen-form" onsubmit="return false">
+    <p class="pasos-l"><span><b>1</b> Elige tu oficio ·</span> <span><b>2</b> Escribe el premio ·</span> <span><b>3</b> Descarga e imprime</span></p>
     <fieldset>
       <legend>Tu oficio</legend>
       <div class="chips" data-g="oficio">
@@ -47,6 +49,8 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
     </div>
     <p class="nota">Tu logo no sale de tu navegador: no lo subimos a ningún servidor.</p>
 
+  </form>
+  <div class="gen-dl">
     <div class="gen-out">
       <p class="out-t">Descargar</p>
       <div class="out-row">
@@ -78,21 +82,29 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
       </ul>
       <p class="aim-t"><b>Usa estos mismos datos en el registro:</b></p>
       <div class="aim-chip"><span id="g-chip"></span><button type="button" class="btn sec mini" id="g-copiar">Copiar</button></div>
-      <a class="btn rosa aim-cta" href={almendroUrl('descarga')} rel="sponsored noopener">Crea tu tarjeta digital&nbsp;· 7 días gratis →</a>
+      <a class="btn rosa aim-cta" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Crea tu tarjeta digital&nbsp;· 7 días gratis →</a>
       <p class="aim-n">Menos de $1 al día. Sin tarjeta de crédito.</p>
       <button type="button" class="aim-x" id="g-papel">Seguir con mi tarjeta de papel</button>
     </div>
-  </form>
+  </div>
   <div class="gen-cel">
     <a class="btn sec" href="/guias/tarjeta-de-sellos-en-el-celular/">Ponla en el celular de tus clientes →</a>
   </div>
+  <p class="gen-lead">Elige tu oficio, escribe el nombre y el premio, y descárgala en PNG o en PDF para imprimir 10 por hoja. Gratis y sin registrarte.</p>
 </section>
 <script type="application/json" id="gen-data" set:html={JSON.stringify(data)} />
 
 <style is:global>
-.gen{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-areas:'intro prev' 'ctl prev' 'ctl cel';gap:6px 40px;padding:8px 0 24px;align-items:start}
+.gen{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-areas:'intro prev' 'ctl prev' 'dl cel' 'lead cel';gap:6px 40px;padding:8px 0 24px;align-items:start}
 .gen-intro{grid-area:intro}
-.gen-lead{font-size:17px;max-width:42ch}
+.gen-intro .frase{font-size:18px;line-height:1.4;margin:0 0 14px;max-width:42ch}
+.btn-heroe{margin:0 0 18px}
+.pasos-l{font-size:15px;line-height:1.45;margin:0 0 12px}
+.pasos-l span{white-space:nowrap}
+.pasos-l b{display:inline-block;min-width:22px;text-align:center;background:var(--azul);color:#fff;border-radius:4px;margin-right:2px}
+.gen-dl{grid-area:dl;scroll-margin-top:6px}
+.gen-lead{grid-area:lead;font-size:17px;max-width:42ch;margin-top:14px}
+#gen-form{scroll-margin-top:10px}
 .gen-prev{grid-area:prev;display:grid;gap:22px;max-width:520px;width:100%;justify-self:center;position:sticky;top:16px;padding:6px 8px 8px 0}
 .gen-prev .tj{box-shadow:8px 8px 0 var(--azul)}
 .gen-prev .tj-b{box-shadow:6px 6px 0 var(--tinta);width:88%;justify-self:end}
@@ -137,11 +149,13 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
 .aim-x{display:block;margin:0 auto;min-height:44px;padding:0 10px;background:none;border:0;color:var(--azul);font:600 14px 'Work Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (min-width:861px){.aim{font-size:15px;line-height:1.4;padding:16px}.aim h3{font-size:20px}}
 @media (max-width:860px){
-  .gen{grid-template-columns:1fr;grid-template-areas:'intro' 'prev' 'ctl' 'cel';gap:10px}
+  .gen{grid-template-columns:1fr;grid-template-areas:'intro' 'ctl' 'prev' 'dl' 'cel' 'lead';gap:10px}
   .gen-prev{position:static;gap:14px;padding-right:8px}
   .gen-prev .tj{box-shadow:5px 5px 0 var(--azul)}
   .gen-prev .tj-b{box-shadow:4px 4px 0 var(--tinta)}
   .gen-intro h1{font-size:30px;margin-bottom:.3em}
+  .gen-intro .frase{font-size:16px;margin-bottom:12px}
+  .btn-heroe{margin-bottom:4px}
   .gen-lead{font-size:15.5px;margin-bottom:.4em}
 }
 @media print{
@@ -210,15 +224,18 @@ function setOficio(k: string, forzar = false) {
   if (forzar || !editado) { nombre.value = d.n; premio.value = d.p; editado = false; }
   render();
 }
+let avisado = false;
+function resultado() { if (!avisado) { avisado = true; document.dispatchEvent(new CustomEvent('alm:resultado')); } }
 form.addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest('button');
   if (!b || !b.dataset.v) return;
+  resultado();
   const g = (b.parentElement as HTMLElement).dataset.g;
   if (g === 'oficio') setOficio(b.dataset.v);
   else if (g === 'sellos') { st.s = +b.dataset.v; render(); }
   else if (g === 'color') { st.c = b.dataset.v; render(); }
 });
-[nombre, premio].forEach((i) => i.addEventListener('input', () => { editado = true; render(); }));
+[nombre, premio].forEach((i) => i.addEventListener('input', () => { editado = true; render(); resultado(); }));
 fileIn.addEventListener('change', () => {
   const f = fileIn.files && fileIn.files[0];
   if (!f) return;
@@ -314,6 +331,7 @@ async function png(lado: 'f' | 'b') {
 const aim = $('#g-aim'), chip = $('#g-chip');
 let visto = false;
 function antes() {
+  resultado();
   if (visto) return;
   visto = true;
   chip.textContent = `${nombre.value.trim() || 'Tu negocio'} · ${st.s} sellos · ${premio.value.trim() || 'Tu premio'}`;
