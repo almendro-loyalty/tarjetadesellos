@@ -67,19 +67,7 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
     </div>
     <div class="aim" id="g-aim" role="region" aria-labelledby="aim-h" tabindex="-1" hidden>
       <h3 id="aim-h">Tu tarjeta de papel está lista. Antes de imprimir 200:</h3>
-      <ul class="aim-l aim-no">
-        <li><b>Se pierde.</b> Se queda en otra cartera y tu cliente empieza de cero.</li>
-        <li><b>Se daña.</b> Se moja, se dobla y el sello se borra.</li>
-        <li><b>Se copia.</b> Cualquiera consigue un sello parecido.</li>
-        <li><b>No te deja datos.</b> No sabes quién vuelve ni a quién llamar para que regrese.</li>
-      </ul>
-      <p class="aim-t"><b>La digital no tiene esos problemas.</b></p>
-      <ul class="aim-l aim-si">
-        <li>Vive en el celular de tu cliente: Apple Wallet o Google Wallet, sin descargar ninguna app.</li>
-        <li>Sellas con un toque.</li>
-        <li>Ves quién vuelve y quién dejó de venir.</li>
-        <li>Le mandas una notificación cuando quieres que vuelva.</li>
-      </ul>
+      <p class="trans-t">Listo, ya puedes imprimirla. Antes de recortar: el papel se moja, se pierde en otra cartera y no te dice quién vuelve; con Almendro esta misma tarjeta queda en el celular de tu cliente.</p>
       <p class="aim-t"><b>Usa estos mismos datos en el registro:</b></p>
       <div class="aim-chip"><span id="g-chip"></span><button type="button" class="btn sec mini" id="g-copiar">Copiar</button></div>
       <a class="btn rosa aim-cta" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Crea tu tarjeta digital&nbsp;· 7 días gratis →</a>
