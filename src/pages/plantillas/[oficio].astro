@@ -48,6 +48,12 @@ const tituloSeo = `Tarjeta de sellos para ${o.titulo}: plantilla gratis`;
 
     <h2>¿Cuántos sellos poner en una tarjeta de {o.titulo}?</h2>
     {o.porQueSellos.map((p) => <p>{p}</p>)}
+    {o.slug === 'cafeteria' && (
+      <div class="caja">
+        <figure class="guia-foto"><img src="/kahua-cafe-1080.webp" srcset="/kahua-cafe-640.webp 640w, /kahua-cafe-1080.webp 1080w" sizes="(min-width: 880px) 760px, calc(100vw - 32px)" width="1080" height="560" alt="Café con leche en taza amarilla y un sobre de azúcar con el logo de Kahua, en Chitré, Panamá" loading="lazy" decoding="async" /></figure>
+        <p>Un ejemplo real: Kahua, cafetería de desayunos en Chitré (Panamá), usa 10 sellos y da como premio un café a base de espresso, frío o caliente, del tamaño que quieras. Pone 1 sello por visita, como máximo. Su tarjeta ya no es de papel: vive en Apple Wallet y Google Wallet, sin app.</p>
+      </div>
+    )}
 
     <h2>Qué premio dar en {o.nombre}</h2>
     <p>El mejor premio es algo que tu cliente ya compra y que a ti te cuesta menos de lo que vale en la carta. Algunas ideas que funcionan en {o.nombre}:</p>
