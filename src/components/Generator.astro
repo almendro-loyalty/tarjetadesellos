@@ -2,13 +2,17 @@
 import Card from './Card.astro';
 import { OFICIOS, COLORES } from '../data/oficios';
 import { almendroUrl } from '../data/site';
-const o = OFICIOS[0];
+// Props opcionales (p. ej. /tarjeta-de-fidelidad/): textos de cabecera y ejemplo inicial. Sin props, la home queda igual.
+interface Props { h1?: string; frase?: string; lead?: string; ini?: { key: string; n: string; p: string } }
+const { h1 = 'Arma tu tarjeta de sellos en 1 minuto', frase = 'Elige tu oficio, escribe el premio y descárgala para imprimir.', lead = 'Elige tu oficio, escribe el nombre y el premio, y descárgala en PNG o en PDF para imprimir 10 por hoja. Gratis y sin registrarte.', ini } = Astro.props;
+const base = (ini && OFICIOS.find((x) => x.key === ini.key)) || OFICIOS[0];
+const o = ini ? { ...base, ejemploNegocio: ini.n, premio: ini.p } : base;
 const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ key, n: ejemploNegocio, p: premio, s: sellos, c: color }));
 ---
-<section class="gen" id="generador" aria-labelledby="gen-h1">
+<section class="gen" id="generador" aria-labelledby="gen-h1" data-ini={ini ? o.key : undefined}>
   <div class="gen-intro">
-    <h1 id="gen-h1">Arma tu tarjeta de sellos en 1 minuto</h1>
-    <p class="frase">Elige tu oficio, escribe el premio y descárgala para imprimir.</p>
+    <h1 id="gen-h1">{h1}</h1>
+    <p class="frase">{frase}</p>
     <a class="btn btn-heroe" href="#gen-form">Arma tu tarjeta</a>
   </div>
 
@@ -22,7 +26,7 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
     <fieldset>
       <legend>Tu oficio</legend>
       <div class="chips" data-g="oficio">
-        {OFICIOS.map((x, i) => <button type="button" class="chip" data-v={x.key} aria-pressed={i === 0 ? 'true' : 'false'}>{x.boton}</button>)}
+        {OFICIOS.map((x, i) => <button type="button" class="chip" data-v={x.key} aria-pressed={x.key === o.key ? 'true' : 'false'}>{x.boton}</button>)}
       </div>
     </fieldset>
     <label for="g-nombre">Nombre del negocio</label>
@@ -78,7 +82,7 @@ const data = OFICIOS.map(({ key, ejemploNegocio, premio, sellos, color }) => ({ 
   <div class="gen-cel">
     <a class="btn sec" href="/guias/tarjeta-de-sellos-en-el-celular/">Ponla en el celular de tus clientes →</a>
   </div>
-  <p class="gen-lead">Elige tu oficio, escribe el nombre y el premio, y descárgala en PNG o en PDF para imprimir 10 por hoja. Gratis y sin registrarte.</p>
+  <p class="gen-lead">{lead}</p>
 </section>
 <script type="application/json" id="gen-data" set:html={JSON.stringify(data)} />
 
@@ -172,7 +176,8 @@ const fileIn = $<HTMLInputElement>('#g-logo');
 const quitar = $<HTMLButtonElement>('#g-quitar');
 const F = $('.gen-prev [data-card=f]');
 const B = $('.gen-prev [data-card=b]');
-const st = { oficio: DATA[0].key, s: DATA[0].s, c: DATA[0].c, logo: '' as string };
+const d0 = DATA.find((x) => x.key === (document.getElementById('generador') as HTMLElement).dataset.ini) || DATA[0];
+const st = { oficio: d0.key, s: d0.s, c: d0.c, logo: '' as string };
 let img: HTMLImageElement | null = null;
 let editado = false;
 

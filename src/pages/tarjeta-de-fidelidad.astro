@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Generator from '../components/Generator.astro';
+import Card from '../components/Card.astro';
+import Almendro from '../components/Almendro.astro';
+import Comparativa from '../components/Comparativa.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+import { OFICIOS } from '../data/oficios';
+const path = '/tarjeta-de-fidelidad/';
+const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Tarjeta de fidelidad', path }];
+const faq = [
+  ['¿La tarjeta de fidelidad es gratis?', 'Sí. La armas aquí, la descargas en PNG o en PDF para imprimir 10 por hoja y no te pedimos registro. Lo único que pagas es la impresión y tu sello de goma.'],
+  ['¿Puedo poner mi logo?', 'Sí. Súbelo en el generador: aparece en el frente de la tarjeta y no sale de tu navegador.'],
+  ['¿Sirve para cualquier negocio?', 'Sirve para cualquier negocio al que el cliente vuelve: cafetería, panadería, barbería, salón de uñas, lavado de autos o restaurante. Si tu oficio no está en la lista, elige el que tenga un ritmo de visitas parecido al tuyo.'],
+];
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base
+  title="Tarjeta de fidelidad gratis: diseña e imprime la tuya"
+  description="Arma tu tarjeta de fidelidad gratis: pones nombre, sellos y premio, la ves al instante y la descargas para imprimir. Con plantillas por oficio."
+  path={path}
+  ld={[breadcrumbLd(crumbs), faqLd]}
+>
+  <Migas items={crumbs} />
+  <Generator
+    h1="Tu tarjeta de fidelidad, lista para imprimir en 1 minuto"
+    frase="Pon el nombre de tu negocio, los sellos y el premio, y descárgala para imprimir."
+    lead="Ejemplo ya lleno: Panadería La Espiga, 10 sellos, un pan dulce gratis (un negocio de ejemplo). Cambia el nombre, los sellos y el premio, y descarga tu tarjeta de fidelidad en PNG o en PDF para imprimir 10 por hoja. Gratis y sin registrarte."
+    ini={{ key: 'panaderia', n: 'Panadería La Espiga', p: 'Un pan dulce gratis' }}
+  />
+
+  <section class="prosa" aria-labelledby="que-es">
+    <h2 id="que-es">¿Qué es una tarjeta de fidelidad?</h2>
+    <p>Una tarjeta de fidelidad es la tarjeta que le das a tu cliente para premiarlo por volver: cada visita suma un sello y, al completar la fila, se lleva un premio que tú eliges. Cabe en la cartera, se entiende sin explicaciones y le recuerda tu negocio cada vez que la ve.</p>
+    <p>No necesitas sistema ni base de datos para empezar. Necesitas tres cosas: la tarjeta impresa, un sello de goma propio y una regla clara (un sello por visita, cuántos sellos y qué premio). La tarjeta la armas arriba; lo demás te lo contamos aquí abajo.</p>
+    <p>Funciona por una razón simple: el cliente ve cuánto le falta. Con cada sello el premio se siente más cerca, y esa cuenta en la cartera hace que la próxima compra sea contigo y no en el local de enfrente.</p>
+
+    <h2>Tarjeta de fidelidad y tarjeta de sellos: ¿es lo mismo?</h2>
+    <p>Sí, en el mostrador son la misma tarjeta con dos nombres. En Colombia, Chile o Argentina se le dice más «tarjeta de fidelidad»; en México, «tarjeta de lealtad» o «de cliente frecuente»; y en casi todos lados, «tarjeta de sellos» cuando el premio se gana juntando sellos. Lo que cambia es la mecánica, no el nombre: esta página arma tarjetas de sellos, que son la forma más simple de una tarjeta de fidelidad. Otras usan niveles o membresía, pero para un negocio de barrio la de sellos es la que mejor se entiende en la caja.</p>
+
+    <h2>¿Cuántos sellos y qué premio poner en tu tarjeta de fidelidad?</h2>
+    <p>Depende de cada cuánto vuelve tu cliente. La regla que usamos: que tu cliente habitual la complete en un plazo de entre dos semanas y unos tres meses.</p>
+    <ul>
+      <li><b>Vuelve varias veces por semana</b> (café, pan): 10 sellos.</li>
+      <li><b>Vuelve una vez por semana</b> (almuerzo, lavado de autos): 8 sellos.</li>
+      <li><b>Vuelve una o dos veces al mes</b> (corte, uñas): 6 sellos.</li>
+    </ul>
+    <p>El premio: algo que ya vendes y que vale lo mismo que una visita, como el pan dulce de La Espiga. La tabla completa, con ejemplos por ticket promedio, está en la guía de <a href="/guias/cuantos-sellos-y-que-premio/">cuántos sellos poner y qué premio dar</a>.</p>
+  </section>
+
+  <section aria-labelledby="plantillas-h">
+    <h2 id="plantillas-h">Plantillas de tarjeta de fidelidad por oficio</h2>
+    <p class="prosa">Si no quieres empezar de cero, abre una plantilla: cada una trae los sellos y el premio que le van a ese oficio, y se abre en el generador lista para cambiar.</p>
+    <ul class="grid-ofi">
+      {OFICIOS.map((o) => (
+        <li><a href={`/plantillas/${o.slug}/`}>
+          <Card lado="f" name={o.ejemploNegocio} premio={o.premio} sellos={o.sellos} color={o.color} label={`Ejemplo de tarjeta de fidelidad para ${o.titulo}`} />
+          <b>Para {o.titulo}</b>
+          <span>{o.sellos} sellos · {o.premio}</span>
+        </a></li>
+      ))}
+    </ul>
+    <p><a href="/plantillas/">Ver todas las plantillas de tarjetas por oficio →</a></p>
+  </section>
+
+  <section class="prosa" aria-labelledby="imprimir-h">
+    <h2 id="imprimir-h">¿Cómo imprimir tu tarjeta de fidelidad?</h2>
+    <ol>
+      <li><b>Descarga el PDF</b> con el botón «PDF para imprimir»: salen dos hojas, una de frentes y otra de reversos, con 10 tarjetas cada una y marcas de corte.</li>
+      <li><b>Elige el tamaño de hoja</b> (A4 o carta) antes de imprimir, y en la ventana de impresión deja la escala en 100 % y sin márgenes.</li>
+      <li><b>Usa papel grueso.</b> Una tarjeta de fidelidad vive en la cartera; en papel delgado se dobla en una semana.</li>
+      <li><b>Imprime un lote chico primero.</b> Prueba diez tarjetas, mira si el premio se entiende y ajusta antes de mandar a imprenta.</li>
+    </ol>
+    <p>Qué papel pedir en la imprenta, qué tinta usar en el sello y cuántas imprimir: todo está en la guía para <a href="/guias/imprimir-tu-tarjeta-de-sellos/">imprimir tu tarjeta de sellos en casa o en imprenta</a>.</p>
+
+  </section>
+
+  <Comparativa />
+
+  <section class="prosa" aria-labelledby="faq-h">
+    <h2 id="faq-h">Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+  </section>
+
+  <Almendro />
+</Base>
