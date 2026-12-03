@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import Guias from '../../components/Guias.astro';
 import { breadcrumbLd, SITE } from '../../data/site';
+import BloqueGuia from '../../components/BloqueGuia.astro';
 const path = '/guias/imprimir-tu-tarjeta-de-sellos/';
 const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Imprimir tu tarjeta de sellos', path }];
 const pasos = [
@@ -139,6 +140,7 @@ const crumbsLd = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias
       <a class="btn" href="/#generador">Abrir el generador</a>
     </div>
   </article>
+  <BloqueGuia tema="cómo imprimir tu tarjeta" ruta="/guias/imprimir-tu-tarjeta-de-sellos/" />
   <h2>Sigue con</h2>
   <Guias excepto={path} />
 </Base>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import Guias from '../../components/Guias.astro';
 import { breadcrumbLd } from '../../data/site';
+import BloqueGuia from '../../components/BloqueGuia.astro';
 const path = '/guias/cuantos-sellos-y-que-premio/';
 const crumbs = [{ name: 'Inicio', path: '/' }, { name: 'Guías', path: '/guias/' }, { name: 'Cuántos sellos y qué premio', path }];
 const faq = [
@@ -119,6 +120,7 @@ const faqLd = {
       <a class="btn" href="/#generador">Abrir el generador</a>
     </div>
   </article>
+  <BloqueGuia tema="cuántos sellos poner y qué premio dar" ruta="/guias/cuantos-sellos-y-que-premio/" />
   <h2>Sigue con</h2>
   <Guias excepto={path} />
 </Base>
